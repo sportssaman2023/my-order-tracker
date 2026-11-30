@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Order Tracker">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>My Order Tracker</title>
+<title>Sports Samaan Order Tracker</title>
 <style>
 :root{color-scheme:light dark;--bg:#f4f5f9;--card:#fff;--ink:#171923;--muted:#687083;--line:#e5e7ef;--accent:#4f46e5;--soft:#eef2ff;--good:#15803d;--warn:#b45309;--bad:#b91c1c}
 @media(prefers-color-scheme:dark){:root{--bg:#10131b;--card:#1b2030;--ink:#f3f4f6;--muted:#aab1c2;--line:#30384b;--accent:#a5b4fc;--soft:#282b49;--good:#4ade80;--warn:#fbbf24;--bad:#f87171}}
@@ -17,7 +17,7 @@
 header{padding:17px 18px 12px;position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid var(--line)}h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
 main{padding:15px;max-width:800px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.metric small{color:var(--muted);display:block;margin-bottom:7px}.metric strong{font-size:21px}
 button,input,select,textarea{font:inherit}button{border:0;border-radius:11px;padding:12px 14px;background:var(--accent);color:white;font-weight:650;cursor:pointer}.secondary{background:var(--soft);color:var(--accent)}.danger{background:#fee2e2;color:#991b1b}.full{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
-nav{position:fixed;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:4}nav button{background:transparent;color:var(--muted);padding:8px 2px;font-size:11px}nav button.active{color:var(--accent);background:var(--soft)}
+nav{position:fixed;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);z-index:4}nav button{background:transparent;color:var(--muted);padding:8px 2px;font-size:11px}nav button.active{color:var(--accent);background:var(--soft)}
 input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:5px}label{display:block;font-size:13px;color:var(--muted);margin:10px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.wide{grid-column:1/-1}.title{font-weight:750;margin:19px 0 9px}.muted,.sub{color:var(--muted);font-size:12px}.order{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.order:last-child{border:0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--soft);color:var(--accent);font-size:11px;margin-top:4px}.status{font-size:12px;font-weight:700}.Delivered{color:var(--good)}.Cancelled,.Returned{color:var(--bad)}.Ordered,.Shipped{color:var(--warn)}.hidden{display:none!important}.empty{text-align:center;padding:25px;color:var(--muted)}.barline{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12px}.barline span:first-child{width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.barwrap{flex:1;background:var(--line);border-radius:10px}.bar{height:8px;border-radius:10px;background:var(--accent)}dialog{width:min(96vw,650px);max-height:90vh;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);padding:16px}dialog::backdrop{background:#0009}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:8px}.dialoghead h2{font-size:19px;margin:0}.note{font-size:12px;color:var(--muted);line-height:1.5}
 .label-preview-wrap{overflow:auto;background:#d8dce4;padding:10px;border-radius:12px}
 .label-sheet{position:relative;width:min(100%,420px);aspect-ratio:853/1280;margin:auto;background:white;container-type:inline-size}
@@ -27,8 +27,13 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 #p-address1{left:27%;top:15.95%;width:69%;height:3.2%}
 #p-address2{left:8.2%;top:21.65%;width:84%;height:3.2%}
 #p-address3{left:8.2%;top:27.95%;width:84%;height:3.2%}
-#p-mobile{left:31%;top:34.45%;width:65%;height:3.2%}
+#p-mobile{left:31%;top:34.45%;width:66%;height:3.2%;font-size:3.05cqw;white-space:nowrap}
 #preview-meta{font-size:12px;color:var(--muted);margin-top:7px}
+#landing{min-height:100svh;min-height:100dvh;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:28px 22px calc(30px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 35%,#07535a 0,#06343c 42%,#031d27 100%);color:#fff;text-align:center}
+#landing:before,#landing:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:150%;height:190px;left:-25%;border:24px solid #00b8a9;border-left-color:transparent;border-right-color:transparent;opacity:.62;transform:rotate(-13deg);border-radius:50%}
+#landing:before{top:-115px}#landing:after{bottom:-135px;transform:rotate(-13deg);opacity:.5}
+.landing-inner{width:min(100%,520px);position:relative}.landing-mark{display:block;width:min(76vw,340px);height:auto;max-height:34svh;object-fit:contain;margin:0 auto 16px;filter:drop-shadow(0 10px 24px #0008);mix-blend-mode:normal;border-radius:0;background:transparent;padding:0;box-shadow:none}.landing-kicker{letter-spacing:.07em;text-transform:uppercase;color:#fff;font-size:clamp(27px,7.5vw,42px);font-weight:900;line-height:1.08;text-shadow:0 3px 12px #0006}.landing-title{font-size:clamp(27px,7vw,39px);line-height:1.1;font-weight:850;color:#54e1d0;margin:7px 0 18px}.landing-title:before,.landing-title:after{content:"";display:inline-block;vertical-align:middle;width:12%;height:2px;background:#54e1d0;margin:0 12px}.landing-sub{font-size:clamp(15px,4vw,20px);line-height:1.45;color:#f0f7f7;margin:0 auto 24px;max-width:390px}.daily-quote{margin:18px auto 4px;max-width:460px;padding:15px 18px;border:1px solid #55d9ce;border-radius:18px;background:linear-gradient(135deg,#ffffff1b,#ffffff09);box-shadow:inset 0 1px #ffffff18,0 8px 20px #001a2035}.daily-quote-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7ce8dc;font-weight:800;margin-bottom:7px}.daily-quote-text{font-size:clamp(15px,4vw,19px);line-height:1.38;font-weight:700;color:#fff}.daily-quote-date{font-size:11px;color:#b7d7d8;margin-top:8px}.landing-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:26px 0 28px}.landing-feature{display:flex;align-items:center;justify-content:center;gap:12px;min-height:94px;border:1.5px solid #40d6d0;background:linear-gradient(135deg,#ffffff19,#ffffff08);border-radius:22px;padding:14px 10px;font-size:clamp(14px,3.8vw,19px);font-weight:750;text-align:left;box-shadow:inset 0 1px #ffffff1a,0 8px 20px #001a2040}.landing-feature span{display:inline-block;font-size:clamp(27px,7vw,40px);margin:0;flex:0 0 auto}.landing-start{width:100%;padding:18px 12px;border-radius:22px;background:linear-gradient(100deg,#68e8d6,#8bf1df);color:#002b31;font-size:clamp(18px,5vw,25px);font-weight:850;box-shadow:0 10px 25px #001b2545}.landing-foot{font-size:10px;letter-spacing:.12em;color:#b7d7d8;margin-top:17px}body:not(.entered) header,body:not(.entered) main,body:not(.entered) nav{display:none!important}body.entered #landing{display:none!important}
+@media(max-height:760px){#landing{padding-top:18px;padding-bottom:20px}.landing-mark{width:min(56vw,245px);max-height:26svh}.landing-features{margin:16px 0;gap:8px}.landing-feature{min-height:72px}.landing-start{padding:14px}}
 @media(max-width:430px){.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
 @media print{
  @page{size:4in 6in;margin:0}
@@ -40,6 +45,23 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 </style>
 </head>
 <body>
+<section id="landing">
+ <div class="landing-inner">
+  <img class="landing-mark" src="sports-samaan-logo.png" alt="Official Sports Samaan running-man logo">
+  <div class="landing-kicker">SPORTS SAMAAN</div>
+  <div class="landing-title">Order Tracker</div>
+  <p class="landing-sub">Your business, orders and shipping labels — all in one place.</p>
+  <div class="daily-quote" aria-live="polite"><div class="daily-quote-label">Your daily business motivation</div><div class="daily-quote-text" id="dailyQuoteText">Small steps, taken consistently, build a strong business.</div><div class="daily-quote-date" id="dailyQuoteDate"></div></div>
+  <div class="landing-features">
+   <div class="landing-feature"><span>♧</span><div>Order<br>Management</div></div>
+   <div class="landing-feature"><span>◇</span><div>Shipping<br>Labels</div></div>
+   <div class="landing-feature"><span>▥</span><div>Business<br>Reports</div></div>
+   <div class="landing-feature"><span>⇢</span><div>Courier<br>Checker</div></div>
+  </div>
+  <button class="landing-start" onclick="enterApp()">Open My Order Tracker&nbsp; →</button>
+  <div class="landing-foot">PERSONAL BUSINESS DASHBOARD · ₹ INR</div>
+ </div>
+</section>
 <header><h1>My Order Tracker</h1><p>Sports Samaan · Labels and orders · ₹ INR</p></header>
 <main>
 <section id="home">
@@ -142,6 +164,33 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
  <div class="title">Export</div><div class="card actions"><button onclick="exportCSV()">Export Excel-compatible CSV</button><button class="secondary" onclick="printReport()">Save PDF / Print report</button></div>
  <p class="note">CSV opens in Excel or Numbers. For PDF, use Safari's Share → Print, then save/share the PDF preview.</p>
 </section>
+<section id="reviews" class="hidden">
+ <div class="title" style="margin-top:0">Google Review Tracker</div>
+ <div class="grid">
+  <div class="card metric"><small>Review requested</small><strong id="rv-requested">0</strong></div>
+  <div class="card metric"><small>Marked as posted</small><strong id="rv-posted">0</strong></div>
+  <div class="card metric"><small>Awaiting response</small><strong id="rv-pending">0</strong></div>
+  <div class="card metric"><small>Not posted</small><strong id="rv-notposted">0</strong></div>
+ </div>
+ <div class="card">
+  <p class="note">Record whether a customer says they posted a Google review. The app cannot independently verify reviews on your Google profile without an authorised Google Business Profile integration. Ask all customers neutrally for honest feedback; never offer rewards for positive reviews or filter requests only to happy customers.</p>
+  <label>Google review link<input id="googleReviewLink" type="url" placeholder="Paste your Google review link"></label>
+  <button class="secondary full" onclick="saveGoogleReviewLink()">Save Google review link</button>
+  <button class="full" style="margin-top:8px" onclick="openGoogleReviewLink()">Open Google review link</button>
+ </div>
+ <div class="title">Add / update customer review status</div>
+ <div class="card">
+  <label>Customer name<input id="reviewName" placeholder="Customer name"></label>
+  <label>Mobile number<input id="reviewMobile" inputmode="tel" placeholder="Customer mobile"></label>
+  <label>Order ID (optional)<input id="reviewOrderId" placeholder="Order ID"></label>
+  <label>Review status<select id="reviewStatus"><option>Requested</option><option>Posted - customer confirmed</option><option>Not posted</option><option>Declined / no response</option></select></label>
+  <label>Follow-up / notes (optional)<textarea id="reviewNote" rows="2" placeholder="e.g. Asked after delivery; customer said review posted"></textarea></label>
+  <button class="full" onclick="saveReviewRecord()">Save review record</button>
+  <p class="note" id="reviewMsg"></p>
+ </div>
+ <div class="title">Customer review follow-up</div>
+ <div class="card"><label>Search customer<input id="reviewSearch" placeholder="Search name, mobile or order ID" oninput="renderReviewRecords()"></label><div id="reviewRecords"></div></div>
+</section>
 <section id="courier" class="hidden">
  <div class="title" style="margin-top:0">Courier Serviceability Checker</div>
  <div class="card">
@@ -171,6 +220,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
  <button id="tab-orders" onclick="showTab('orders')">▣<br>Orders</button>
  <button id="tab-reports" onclick="showTab('reports')">▥<br>Reports</button>
  <button id="tab-courier" onclick="showTab('courier')">⌖<br>Courier</button>
+ <button id="tab-reviews" onclick="showTab('reviews')">★<br>Reviews</button>
 </nav>
 <div id="printRoot" class="hidden"></div>
 <dialog id="statusDialog">
@@ -190,7 +240,42 @@ const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('en-IN',{
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save=()=>localStorage.setItem(KEY,JSON.stringify(orders));
 const today=()=>new Date().toISOString().slice(0,10);
-function showTab(t){['home','label','orders','reports','courier'].forEach(x=>{$(x).classList.toggle('hidden',x!==t);$('tab-'+x).classList.toggle('active',x===t)});if(t==='home')renderHome();if(t==='orders')renderOrders();if(t==='reports')renderReports();if(t==='label')updatePreview();if(t==='courier')loadCourierSettings()}
+const businessQuotes=[
+ 'Every order is a promise. Keep it well, and trust will bring the next one.',
+ 'A strong business is built one happy customer at a time.',
+ 'Do today’s work with care; tomorrow’s growth is built on it.',
+ 'Small steps, taken consistently, build a strong business.',
+ 'Your reputation is your real brand. Protect it with every delivery.',
+ 'A slow day is not a failed day. Learn, improve, and begin again tomorrow.',
+ 'Good service turns a first-time buyer into a loyal customer.',
+ 'Measure your progress against yesterday, not someone else’s journey.',
+ 'Every problem solved makes your business a little stronger.',
+ 'Be patient with growth and disciplined with the work.',
+ 'Listen to customers. Their needs can guide your next big idea.',
+ 'A missed target is feedback, not a final verdict.',
+ 'Keep your promises, track your numbers, and keep moving forward.',
+ 'Consistency is a quiet advantage. Let your daily actions prove it.',
+ 'Treat every small order with the care you would give your biggest one.',
+ 'Your next loyal customer may be the person you serve today.',
+ 'Spend wisely, serve honestly, and grow sustainably.',
+ 'Progress comes from improving one process at a time.',
+ 'When business feels tough, return to the basics: quality, service, and trust.',
+ 'Celebrate each milestone, then get back to building.',
+ 'A customer’s trust takes time to earn and only moments to lose.',
+ 'Stay curious. Better questions lead to better business decisions.',
+ 'You do not need a perfect day; you need a useful next step.',
+ 'Make your work so dependable that customers feel confident returning.',
+ 'Every repeat customer is a reminder that care creates value.',
+ 'Plan with ambition. Execute with discipline.',
+ 'A strong brand is built by what customers experience, not just what they see.',
+ 'Keep learning, keep serving, and let your results grow over time.',
+ 'Challenges are part of the journey; your response shapes the business.',
+ 'Today is another chance to make one customer’s experience better.',
+ 'Build something you are proud to put your name on.'
+];
+function showDailyQuote(){const now=new Date(),start=new Date(now.getFullYear(),0,0),day=Math.floor((now-start)/86400000),idx=(day-1)%businessQuotes.length;$('dailyQuoteText').textContent='“'+businessQuotes[idx]+'”';$('dailyQuoteDate').textContent='DAILY REMINDER · '+now.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}
+function enterApp(){document.body.classList.add('entered');showTab('home')}
+function showTab(t){['home','label','orders','reports','courier','reviews'].forEach(x=>{$(x).classList.toggle('hidden',x!==t);$('tab-'+x).classList.toggle('active',x===t)});if(t==='home')renderHome();if(t==='orders')renderOrders();if(t==='reports')renderReports();if(t==='label')updatePreview();if(t==='courier')loadCourierSettings();if(t==='reviews')loadReviewSettings()}
 function fieldValue(text,keys){
  const lines=text.split(/\r?\n/);
  for(let i=0;i<lines.length;i++){
@@ -235,7 +320,7 @@ function updatePreview(){
  fitLabelText();
 }
 function fitLabelText(){
- ['p-name','p-address1','p-address2','p-address3','p-mobile'].forEach(id=>{
+ ['p-name','p-address1','p-address2','p-address3'].forEach(id=>{
   const el=$(id); if(!el)return;
   el.style.fontSize='';
   const base=parseFloat(getComputedStyle(el).fontSize)||26;
@@ -406,6 +491,14 @@ function exportCSV(){
 function printReport(){window.print()}
 
 const PICKUP_KEY='sports-saman-courier-pickup-pin-v1', COURIER_LOG_KEY='sports-saman-courier-checks-v1';
+const REVIEW_KEY='sports-saman-google-review-records-v1', REVIEW_LINK_KEY='sports-saman-google-review-link-v1';
+function getReviewRecords(){try{return JSON.parse(localStorage.getItem(REVIEW_KEY)||'[]')}catch(e){return []}}
+function loadReviewSettings(){$('googleReviewLink').value=localStorage.getItem(REVIEW_LINK_KEY)||'';renderReviewRecords()}
+function saveGoogleReviewLink(){const u=$('googleReviewLink').value.trim();if(u&&!/^https:\/\//i.test(u)){alert('Please enter a valid https:// Google review link.');return}localStorage.setItem(REVIEW_LINK_KEY,u);$('reviewMsg').textContent='Google review link saved on this iPhone.'}
+function openGoogleReviewLink(){const u=localStorage.getItem(REVIEW_LINK_KEY)||$('googleReviewLink').value.trim();if(!u){alert('Save your Google review link first.');return}window.open(u,'_blank','noopener')}
+function saveReviewRecord(){const name=$('reviewName').value.trim(),mobile=$('reviewMobile').value.replace(/\D/g,'');if(!name&&!mobile){alert('Enter at least a customer name or mobile number.');return}const rows=getReviewRecords();rows.unshift({id:Date.now(),name,mobile,orderId:$('reviewOrderId').value.trim(),status:$('reviewStatus').value,note:$('reviewNote').value.trim(),date:new Date().toISOString()});localStorage.setItem(REVIEW_KEY,JSON.stringify(rows));$('reviewName').value='';$('reviewMobile').value='';$('reviewOrderId').value='';$('reviewNote').value='';$('reviewMsg').textContent='Review status saved on this iPhone.';renderReviewRecords()}
+function renderReviewRecords(){const rows=getReviewRecords(),q=($('reviewSearch')?.value||'').toLowerCase();const filtered=rows.filter(x=>[x.name,x.mobile,x.orderId,x.status].join(' ').toLowerCase().includes(q));const count=s=>rows.filter(x=>x.status===s).length;$('rv-requested').textContent=count('Requested');$('rv-posted').textContent=count('Posted - customer confirmed');$('rv-pending').textContent=count('Requested');$('rv-notposted').textContent=count('Not posted');$('reviewRecords').innerHTML=filtered.length?filtered.map(x=>`<div style="padding:11px 0;border-bottom:1px solid var(--line)"><b>${esc(x.name||'Customer')}</b> · ${esc(x.status)}<div class="muted">${esc(x.mobile||'No mobile')} ${x.orderId?' · Order '+esc(x.orderId):''}</div><div class="muted">${new Date(x.date).toLocaleString()}</div>${x.note?`<div class="note">${esc(x.note)}</div>`:''}<button class="secondary" style="margin-top:7px" onclick="deleteReviewRecord(${x.id})">Delete record</button></div>`).join(''):'<div class="empty">No review records yet.</div>'}
+function deleteReviewRecord(id){if(!confirm('Delete this review record?'))return;localStorage.setItem(REVIEW_KEY,JSON.stringify(getReviewRecords().filter(x=>x.id!==id)));renderReviewRecords()}
 const courierSites=[
  ['Professional Courier','https://www.tpcindia.com/Network.aspx','Network search by destination PIN / area'],
  ['Shree Anjani Courier','https://www.shreeanjanicourier.com/network.php','Network / regional offices; confirm delivery with local centre'],
@@ -421,6 +514,7 @@ function openCourierLookups(){const d=$('deliveryPin').value.replace(/\D/g,'');i
 function saveCourierCheck(){const d=$('deliveryPin').value.replace(/\D/g,'');if(!/^\d{6}$/.test(d)){alert('Enter a valid 6-digit customer PIN code first.');return}const arr=JSON.parse(localStorage.getItem(COURIER_LOG_KEY)||'[]');arr.unshift({courier:$('checkedCourier').value,result:$('checkedResult').value,pickup:localStorage.getItem(PICKUP_KEY)||'382424',delivery:d,note:$('courierNote').value,date:new Date().toISOString()});localStorage.setItem(COURIER_LOG_KEY,JSON.stringify(arr));$('courierNote').value='';renderCourierHistory();alert('Verification note saved on this iPhone.')}
 function renderCourierHistory(){const arr=JSON.parse(localStorage.getItem(COURIER_LOG_KEY)||'[]');$('courierHistory').innerHTML=arr.length?arr.slice(0,20).map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(x.courier)}</b> · ${esc(x.result)}<br>PIN ${esc(x.pickup)} → ${esc(x.delivery)}<br>${new Date(x.date).toLocaleString()} ${esc(x.note||'')}</div>`).join(''):'No verification notes saved yet.'}
 
+showDailyQuote();
 renderHome();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>

@@ -1,9 +1,9 @@
 {
-  "name":"My Order Tracker - Sports Samaan",
-  "short_name":"Order Tracker",
-  "start_url":"./",
-  "display":"standalone",
-  "background_color":"#f4f5f9",
-  "theme_color":"#4f46e5",
-  "description":"Sports Samaan order tracker and shipping label maker."
+  "name": "Sports Samaan Order Tracker",
+  "short_name": "Sports Samaan",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10131b",
+  "theme_color": "#277c7d",
+  "icons": [{"src":"icon-192.png","sizes":"192x192","type":"image/png"}]
 }

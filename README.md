@@ -1,13 +1,18 @@
-# My Order Tracker – Version 9 Courier Checker
+# My Order Tracker – Version 13
 
-## What's new
-- Courier tab for Professional Courier, Shree Anjani, Shree Tirupati, DTDC, Shree Maruti and Shree Mahavir.
-- Default pickup PIN 382424, editable and saved locally on this iPhone.
-- Destination PIN entry and official courier lookup links.
-- Manual verification log saved locally, with result categories distinguishing confirmed delivery coverage from a branch-only result.
+Sports Samaan PWA with order management, shipping labels, business reports, courier notes, Google review tracking, daily business motivation, and a new Ahmedabad/Gujarat marathon & running-events section.
 
-## Important limitations
-This is a safe link-out/manual-verification implementation. It does not scrape courier websites or claim live serviceability. Publicly visible branch/network finders are not necessarily delivery-serviceability APIs. Automated results require documented API access or written permission and secure server-side credentials. GitHub Pages is static hosting; never put courier API secrets in index.html.
+## Marathon events section
+Includes a dated snapshot checked on 28 November 2026, with event links for News18 Amdavad Run, Sanand Half Marathon, Neat Everyday 10km Run, SBI Green Marathon Ahmedabad, KD Amdavad Marathon, and Ahmedabad Half Marathon. The app also links to the live Ahmedabad race calendar. Event dates, fees, venues and registration status can change; users should confirm details with organisers. The static event list itself does not automatically refresh.
 
 ## Publish
-Upload all six files in this folder to the root of the GitHub Pages repository, replacing previous versions. Keep an exported CSV backup of orders first. Existing order data key remains `sports-saman-order-tracker-v3`; pickup PIN and verification notes use separate local keys.
+Upload all files in this folder to the root of the existing GitHub Pages repository, replacing previous versions. The existing local order-storage key is retained. Export a CSV backup before updating as a precaution.
+
+## Local data
+Orders, review records, courier notes and settings are stored in this browser on this device. Clearing browser website data can erase them.
+
+
+## Version 14 update
+- Mobile number on the shipping label now keeps the same base font size as the printed MOBILE NO. label.
+- Automatic text shrinking remains enabled for name and address fields, but is disabled for the mobile number. The mobile value has a slightly wider field to help fit a standard 10-digit Indian mobile number.
+- Service worker cache version updated so the new files refresh after deployment.
