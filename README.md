@@ -16,3 +16,18 @@ Orders, review records, courier notes and settings are stored in this browser on
 - Mobile number on the shipping label now keeps the same base font size as the printed MOBILE NO. label.
 - Automatic text shrinking remains enabled for name and address fields, but is disabled for the mobile number. The mobile value has a slightly wider field to help fit a standard 10-digit Indian mobile number.
 - Service worker cache version updated so the new files refresh after deployment.
+
+
+## Version 15 label typography correction
+- Address text no longer shrinks to fit a single line. It wraps onto additional lines at the same fixed bold font size.
+- Following address rows and mobile number move down to make room for wrapped address text.
+- PDF label rendering also wraps long text without reducing font size.
+- Service-worker cache version bumped to force the updated app assets to refresh.
+
+
+## Version 16 – address continuation alignment
+- Address first line begins after the ADDRESS label.
+- Wrapped continuation lines begin at the left edge of the address writing area, matching the supplied reference screenshot.
+- Address font size remains fixed; it is not reduced to fit.
+- PDF rendering uses the same hanging-indent alignment.
+- Service-worker cache name updated to load the new version.

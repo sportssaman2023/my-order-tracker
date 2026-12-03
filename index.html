@@ -22,9 +22,10 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 .label-preview-wrap{overflow:auto;background:#d8dce4;padding:10px;border-radius:12px}
 .label-sheet{position:relative;width:min(100%,420px);aspect-ratio:853/1280;margin:auto;background:white;container-type:inline-size}
 .label-sheet img{width:100%;height:100%;display:block}
-.label-text{position:absolute;color:#090909;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1;white-space:nowrap;overflow:visible;font-size:3.05cqw}
+.label-text{position:absolute;color:#090909;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.12;white-space:nowrap;overflow:visible;font-size:3.05cqw}
+#p-address1{white-space:normal;line-height:1.12;height:auto;overflow-wrap:anywhere}
 #p-name{left:24%;top:10.45%;width:72%;height:3.2%}
-#p-address1{left:27%;top:15.95%;width:69%;height:3.2%}
+#p-address1{left:8.2%;top:15.95%;width:84%;min-height:3.2%;height:auto;text-indent:22.38%;}
 #p-address2{left:8.2%;top:21.65%;width:84%;height:3.2%}
 #p-address3{left:8.2%;top:27.95%;width:84%;height:3.2%}
 #p-mobile{left:31%;top:34.45%;width:66%;height:3.2%;font-size:3.05cqw;white-space:nowrap}
@@ -317,18 +318,25 @@ function updatePreview(){
  $('p-address2').textContent=lines[1];
  $('p-address3').textContent=lines[2];
  $('p-mobile').textContent=f.mobile;
- fitLabelText();
+ requestAnimationFrame(layoutWrappedLabel);
 }
-function fitLabelText(){
- ['p-name','p-address1','p-address2','p-address3'].forEach(id=>{
-  const el=$(id); if(!el)return;
-  el.style.fontSize='';
-  const base=parseFloat(getComputedStyle(el).fontSize)||26;
-  let size=base;
-  const minSize=base*0.62;
-  while(el.scrollWidth>el.clientWidth && size>minSize){size-=0.25;el.style.fontSize=size+'px';}
- });
+function layoutWrappedLabel(){
+ // Keep the chosen label font size fixed. Long street addresses wrap to extra lines;
+ // the following address rows and mobile row move down instead of shrinking text.
+ const first=$('p-address1'); if(!first)return;
+ const base=parseFloat(getComputedStyle(first).fontSize)||26;
+ first.style.fontSize=base+'px';
+ const lineHeight=base*1.12;
+ const naturalLines=Math.max(1,Math.ceil(first.scrollHeight/lineHeight));
+ const extra=(naturalLines-1)*lineHeight;
+ const sheet=$('preview');
+ const pct=extra/(sheet.getBoundingClientRect().height||1)*100;
+ $('p-address2').style.top=(21.65+pct)+'%';
+ $('p-address3').style.top=(27.95+pct)+'%';
+ $('p-mobile').style.top=(34.45+pct)+'%';
+ ['p-name','p-address1','p-address2','p-address3','p-mobile'].forEach(id=>{$(id).style.fontSize=base+'px'});
 }
+function fitLabelText(){layoutWrappedLabel()}
 window.addEventListener('beforeprint',fitLabelText);
 function customerKey(o){
  const mobile=String(o.mobile||'').replace(/\D/g,'');
@@ -372,8 +380,21 @@ async function downloadLabelPDF(){
    const weight=cs.fontWeight==='bold'||Number(cs.fontWeight)>=600?'700':'400';
    ctx.font=weight+' '+fs+'px Arial, Helvetica, sans-serif';
    const text=el.textContent||'';
-   while(ctx.measureText(text).width>maxW && fs>8){fs-=0.5;ctx.font=weight+' '+fs+'px Arial, Helvetica, sans-serif'}
-   ctx.fillStyle='#090909';ctx.textBaseline='top';ctx.fillText(text,x,y);
+   ctx.fillStyle='#090909';ctx.textBaseline='top';
+   const words=text.split(/\s+/);let line='',lineY=y;const lineH=fs*1.12;
+   // Hanging indent: first address line begins after ADDRESS:, continuation lines
+   // begin at the left edge of the writing area.
+   const indent=id==='p-address1'?sheetRect.width*0.188:0;
+   let firstLine=true;
+   for(const word of words){
+    const test=line?line+' '+word:word;
+    const lineX=x+(firstLine?indent:0);
+    const lineMaxW=maxW-(firstLine?indent:0);
+    if(ctx.measureText(test).width>lineMaxW && line){
+     ctx.fillText(line,lineX,lineY);line=word;lineY+=lineH;firstLine=false;
+    }else{line=test}
+   }
+   if(line)ctx.fillText(line,x+(firstLine?indent:0),lineY);
   });
   const jpeg=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not render label')),'image/jpeg',0.96));
   const jpg=new Uint8Array(await jpeg.arrayBuffer());
