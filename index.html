@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Order Tracker">
+<meta name="apple-mobile-web-app-title" content="Sports Samaan">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <title>Sports Samaan Order Tracker</title>
 <style>
 :root{color-scheme:light dark;--bg:#f4f5f9;--card:#fff;--ink:#171923;--muted:#687083;--line:#e5e7ef;--accent:#4f46e5;--soft:#eef2ff;--good:#15803d;--warn:#b45309;--bad:#b91c1c}
@@ -22,19 +24,62 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 .label-preview-wrap{overflow:auto;background:#d8dce4;padding:10px;border-radius:12px}
 .label-sheet{position:relative;width:min(100%,420px);aspect-ratio:853/1280;margin:auto;background:white;container-type:inline-size}
 .label-sheet img{width:100%;height:100%;display:block}
-.label-text{position:absolute;color:#090909;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.12;white-space:nowrap;overflow:visible;font-size:3.05cqw}
-#p-address1{white-space:normal;line-height:1.12;height:auto;overflow-wrap:anywhere}
-#p-name{left:24%;top:10.45%;width:72%;height:3.2%}
-#p-address1{left:8.2%;top:15.95%;width:84%;min-height:3.2%;height:auto;text-indent:22.38%;}
-#p-address2{left:8.2%;top:21.65%;width:84%;height:3.2%}
-#p-address3{left:8.2%;top:27.95%;width:84%;height:3.2%}
-#p-mobile{left:31%;top:34.45%;width:66%;height:3.2%;font-size:3.05cqw;white-space:nowrap}
+.label-text{position:absolute;color:#090909;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.12;white-space:nowrap;overflow:visible;font-size:3.75cqw}
+/* Field positions are set in JS (layoutLabel) in label-template.jpg units (853x1280).
+   A value's box bottom = its baseline minus the text's depth below the baseline, --label-descent,
+   which is measured on the device in measureLabelDescent(). */
+.label-sheet{--label-descent:.42}
+.label-extra{position:absolute;inset:0;pointer-events:none}
+.label-cover{position:absolute;background:#fff}
+.label-slice{position:absolute;overflow:hidden}
+.label-sheet .label-slice img{position:absolute;max-width:none;height:auto}
 #preview-meta{font-size:12px;color:var(--muted);margin-top:7px}
-#landing{min-height:100svh;min-height:100dvh;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:28px 22px calc(30px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 35%,#07535a 0,#06343c 42%,#031d27 100%);color:#fff;text-align:center}
-#landing:before,#landing:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:150%;height:190px;left:-25%;border:24px solid #00b8a9;border-left-color:transparent;border-right-color:transparent;opacity:.62;transform:rotate(-13deg);border-radius:50%}
-#landing:before{top:-115px}#landing:after{bottom:-135px;transform:rotate(-13deg);opacity:.5}
-.landing-inner{width:min(100%,520px);position:relative}.landing-mark{display:block;width:min(76vw,340px);height:auto;max-height:34svh;object-fit:contain;margin:0 auto 16px;filter:drop-shadow(0 10px 24px #0008);mix-blend-mode:normal;border-radius:0;background:transparent;padding:0;box-shadow:none}.landing-kicker{letter-spacing:.07em;text-transform:uppercase;color:#fff;font-size:clamp(27px,7.5vw,42px);font-weight:900;line-height:1.08;text-shadow:0 3px 12px #0006}.landing-title{font-size:clamp(27px,7vw,39px);line-height:1.1;font-weight:850;color:#54e1d0;margin:7px 0 18px}.landing-title:before,.landing-title:after{content:"";display:inline-block;vertical-align:middle;width:12%;height:2px;background:#54e1d0;margin:0 12px}.landing-sub{font-size:clamp(15px,4vw,20px);line-height:1.45;color:#f0f7f7;margin:0 auto 24px;max-width:390px}.daily-quote{margin:18px auto 4px;max-width:460px;padding:15px 18px;border:1px solid #55d9ce;border-radius:18px;background:linear-gradient(135deg,#ffffff1b,#ffffff09);box-shadow:inset 0 1px #ffffff18,0 8px 20px #001a2035}.daily-quote-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7ce8dc;font-weight:800;margin-bottom:7px}.daily-quote-text{font-size:clamp(15px,4vw,19px);line-height:1.38;font-weight:700;color:#fff}.daily-quote-date{font-size:11px;color:#b7d7d8;margin-top:8px}.landing-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:26px 0 28px}.landing-feature{display:flex;align-items:center;justify-content:center;gap:12px;min-height:94px;border:1.5px solid #40d6d0;background:linear-gradient(135deg,#ffffff19,#ffffff08);border-radius:22px;padding:14px 10px;font-size:clamp(14px,3.8vw,19px);font-weight:750;text-align:left;box-shadow:inset 0 1px #ffffff1a,0 8px 20px #001a2040}.landing-feature span{display:inline-block;font-size:clamp(27px,7vw,40px);margin:0;flex:0 0 auto}.landing-start{width:100%;padding:18px 12px;border-radius:22px;background:linear-gradient(100deg,#68e8d6,#8bf1df);color:#002b31;font-size:clamp(18px,5vw,25px);font-weight:850;box-shadow:0 10px 25px #001b2545}.landing-foot{font-size:10px;letter-spacing:.12em;color:#b7d7d8;margin-top:17px}body:not(.entered) header,body:not(.entered) main,body:not(.entered) nav{display:none!important}body.entered #landing{display:none!important}
-@media(max-height:760px){#landing{padding-top:18px;padding-bottom:20px}.landing-mark{width:min(56vw,245px);max-height:26svh}.landing-features{margin:16px 0;gap:8px}.landing-feature{min-height:72px}.landing-start{padding:14px}}
+#landing{display:flex}
+/* Landing: one screen, brand logo on a light surface, a quick summary and three real shortcuts. */
+#landing,#login{--l-bg:#f5f6f8;--l-card:#fff;--l-ink:#14181f;--l-muted:#5f6878;--l-line:#e3e6ec;--l-brand:#1f6f70;--l-brand-ink:#fff;
+ min-height:100svh;min-height:100dvh;justify-content:center;background:var(--l-bg);color:var(--l-ink);
+ padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+@media(prefers-color-scheme:dark){#landing,#login{--l-bg:#0f1317;--l-card:#181d23;--l-ink:#f2f4f7;--l-muted:#9aa3b2;--l-line:#2a313a;--l-brand:#3fa9a6;--l-brand-ink:#06201f}}
+.landing-inner{width:100%;max-width:440px;display:flex;flex-direction:column;gap:16px}
+.landing-brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding-top:4px}
+.landing-mark{width:150px;height:auto;border-radius:20px;background:#fff;padding:10px 14px;border:1px solid var(--l-line)}
+.landing-title{font-size:28px;line-height:1.15;font-weight:750;letter-spacing:-.01em;margin:4px 0 0}
+.landing-sub{font-size:15px;line-height:1.45;color:var(--l-muted);margin:0}
+.landing-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.landing-stat{background:var(--l-card);border:1px solid var(--l-line);border-radius:14px;padding:12px 14px}
+.landing-stat small{display:block;font-size:12px;color:var(--l-muted);margin-bottom:4px}
+.landing-stat strong{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.landing-links{background:var(--l-card);border:1px solid var(--l-line);border-radius:14px;overflow:hidden}
+.landing-links button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;background:none;color:var(--l-ink);border-radius:0;font-weight:600;font-size:16px;text-align:left}
+.landing-links button+button{border-top:1px solid var(--l-line)}
+.landing-links button:focus-visible,.landing-start:focus-visible{outline:2px solid var(--l-brand);outline-offset:-2px}
+.landing-links .ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--l-brand) 14%,transparent);color:var(--l-brand);flex:none}
+.landing-links .ico svg{width:17px;height:17px}
+.landing-links .chev{margin-left:auto;color:var(--l-muted);font-size:20px;font-weight:400}
+.daily-quote{border-left:3px solid var(--l-brand);padding:2px 0 2px 12px}
+.daily-quote-text{font-size:14px;line-height:1.45;color:var(--l-ink)}
+.daily-quote-date{font-size:12px;color:var(--l-muted);margin-top:3px}
+.landing-start{margin-top:auto;width:100%;min-height:52px;border-radius:14px;background:var(--l-brand);color:var(--l-brand-ink);font-size:17px;font-weight:700}
+body:not(.entered) header,body:not(.entered) main,body:not(.entered) nav{display:none!important}body.entered #landing{display:none!important}
+body:not(.entered){padding-bottom:0}
+/* Login (shared database). Reuses the landing palette. */
+#login{display:none}
+body.need-login #login{display:flex}
+body.need-login #landing,body.need-login header,body.need-login main,body.need-login nav{display:none!important}
+#login .landing-inner{justify-content:center}
+.login-card{background:var(--l-card);border:1px solid var(--l-line);border-radius:16px;padding:18px}
+.login-card label{color:var(--l-muted);margin:0 0 12px}
+.login-card input{background:var(--l-bg);color:var(--l-ink);border-color:var(--l-line);font-size:16px}
+.login-msg{font-size:14px;line-height:1.45;margin:0 0 12px;color:var(--l-muted)}
+.login-msg.error{color:#b42318}
+@media(prefers-color-scheme:dark){.login-msg.error{color:#f97066}}
+.link-btn{background:none;color:var(--l-brand);padding:10px 0 0;font-weight:600;font-size:14px}
+#syncBar{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fef3c7;color:#92400e;font-size:13px;line-height:1.4}
+@media(prefers-color-scheme:dark){#syncBar{background:#3a2e10;color:#fcd34d}}
+.account-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:18px 0 4px}
+.account-row button{padding:6px 10px;font-size:12px}
+button:disabled{opacity:.6;cursor:progress}
+@media(max-height:700px){.landing-inner{gap:12px}.landing-mark{width:112px;padding:8px 10px}.landing-title{font-size:24px}.landing-sub{font-size:14px}.landing-links button{min-height:46px}}
 @media(max-width:430px){.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
 @media print{
  @page{size:4in 6in;margin:0}
@@ -46,26 +91,55 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 </style>
 </head>
 <body>
+<section id="login" class="landing-like" aria-labelledby="loginTitle">
+ <div class="landing-inner">
+  <div class="landing-brand">
+   <img class="landing-mark" src="sports-samaan-logo.png" alt="Sports Samaan">
+   <h1 class="landing-title" id="loginTitle">Sign in</h1>
+   <p class="landing-sub">Use the email and password the owner set up for you.</p>
+  </div>
+  <form class="login-card" id="loginForm" onsubmit="event.preventDefault();doSignIn()">
+   <p class="login-msg hidden" id="loginMsg" role="alert"></p>
+   <label>Email<input id="loginEmail" type="email" autocomplete="username" inputmode="email" required></label>
+   <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+   <button class="landing-start" id="loginBtn" type="submit">Sign in</button>
+   <button class="link-btn" type="button" onclick="doPasswordReset()">Forgot password?</button>
+  </form>
+ </div>
+</section>
 <section id="landing">
  <div class="landing-inner">
-  <img class="landing-mark" src="sports-samaan-logo.png" alt="Official Sports Samaan running-man logo">
-  <div class="landing-kicker">SPORTS SAMAAN</div>
-  <div class="landing-title">Order Tracker</div>
-  <p class="landing-sub">Your business, orders and shipping labels — all in one place.</p>
-  <div class="daily-quote" aria-live="polite"><div class="daily-quote-label">Your daily business motivation</div><div class="daily-quote-text" id="dailyQuoteText">Small steps, taken consistently, build a strong business.</div><div class="daily-quote-date" id="dailyQuoteDate"></div></div>
-  <div class="landing-features">
-   <div class="landing-feature"><span>♧</span><div>Order<br>Management</div></div>
-   <div class="landing-feature"><span>◇</span><div>Shipping<br>Labels</div></div>
-   <div class="landing-feature"><span>▥</span><div>Business<br>Reports</div></div>
-   <div class="landing-feature"><span>⇢</span><div>Courier<br>Checker</div></div>
+  <div class="landing-brand">
+   <img class="landing-mark" src="sports-samaan-logo.png" alt="Sports Samaan">
+   <h1 class="landing-title">Order Tracker</h1>
+   <p class="landing-sub">Orders, shipping labels and reports for your shop.</p>
   </div>
-  <button class="landing-start" onclick="enterApp()">Open My Order Tracker&nbsp; →</button>
-  <div class="landing-foot">PERSONAL BUSINESS DASHBOARD · ₹ INR</div>
+  <div class="landing-stats">
+   <div class="landing-stat"><small>Pending orders</small><strong id="l-pending">0</strong></div>
+   <div class="landing-stat"><small>Sales this month</small><strong id="l-month">₹0</strong></div>
+  </div>
+  <div class="landing-links" role="group" aria-label="Quick start">
+   <button onclick="openApp('label')"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>New shipping label<span class="chev" aria-hidden="true">›</span></button>
+   <button onclick="openApp('orders')"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>Orders<span class="chev" aria-hidden="true">›</span></button>
+   <button onclick="openApp('reports')"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reports<span class="chev" aria-hidden="true">›</span></button>
+  </div>
+  <div class="daily-quote" aria-live="polite"><div class="daily-quote-text" id="dailyQuoteText">Small steps, taken consistently, build a strong business.</div><div class="daily-quote-date" id="dailyQuoteDate"></div></div>
+  <button class="landing-start" onclick="enterApp()">Open dashboard</button>
  </div>
 </section>
 <header><h1>My Order Tracker</h1><p>Sports Samaan · Labels and orders · ₹ INR</p></header>
 <main>
 <section id="home">
+ <div id="syncBar" class="hidden" role="status"></div>
+ <div class="card hidden" id="migrateCard" style="margin-bottom:12px">
+  <b>Move this phone's data to the shared database</b>
+  <p class="note" id="migrateText" style="margin:6px 0 10px"></p>
+  <div class="actions"><button id="migrateBtn" onclick="uploadLocalData()">Upload to shared database</button><button class="secondary" onclick="Store.dismissLocalData();$('migrateCard').classList.add('hidden')">Not now</button></div>
+ </div>
+ <div class="card hidden" id="installCard" style="margin-bottom:12px">
+  <div class="dialoghead"><b>Install on your iPhone</b><button class="secondary" style="padding:6px 10px" onclick="dismissInstall()" aria-label="Hide install instructions">✕</button></div>
+  <p class="note" style="margin:8px 0 0">In Safari, tap the Share button <b>⬆︎</b>, then <b>Add to Home Screen</b>. The app then opens full screen from its own icon and works offline.<br><b>Important:</b> the installed app keeps its own data, separate from Safari. Before installing, tap <b>Export CSV</b> here, then use <b>Import CSV</b> in the installed app to bring your orders across.</p>
+ </div>
  <div class="grid">
   <div class="card metric"><small>Total orders</small><strong id="m-count">0</strong></div>
   <div class="card metric"><small>Total order value</small><strong id="m-total">₹0</strong></div>
@@ -75,6 +149,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
  <div class="title">This month</div><div class="card"><b id="m-month">₹0</b><div class="sub" id="m-split"></div></div>
  <div class="title">Recent orders</div><div class="card" id="recent"></div>
  <button class="full" style="margin-top:12px" onclick="showTab('label')">＋ Create shipping label</button>
+ <div class="account-row" id="accountRow"></div>
 </section>
 
 <section id="label" class="hidden">
@@ -108,7 +183,8 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
  <div class="title">Print preview · supplied Sports Saman label</div>
  <div class="label-preview-wrap"><div class="label-sheet" id="preview">
   <img src="label-template.jpg" alt="Sports Saman shipping label template">
-  <div class="label-text" id="p-name"></div><div class="label-text" id="p-address1"></div><div class="label-text" id="p-address2"></div><div class="label-text" id="p-address3"></div><div class="label-text" id="p-mobile"></div>
+  <div class="label-extra" id="p-extra"></div>
+  <div class="label-text" id="p-name"></div><div id="p-address"></div><div class="label-text" id="p-mobile"></div>
  </div></div>
  <p id="preview-meta" class="note">The label prints in portrait 4 × 6 inch format. Confirm your printer supports this paper size; otherwise choose a matching custom paper size.</p>
  <div class="actions"><button class="full" onclick="downloadLabelPDF()">Download shipping label PDF</button><button class="secondary full" onclick="printLabel()">Print label</button></div>
@@ -116,7 +192,8 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 </section>
 
 <section id="orders" class="hidden">
- <div class="actions"><button onclick="showTab('label')">＋ New label/order</button><button class="secondary" onclick="exportCSV()">Export CSV</button></div>
+ <div class="actions"><button onclick="showTab('label')">＋ New label/order</button><button class="secondary" onclick="exportCSV()">Export CSV</button><button class="secondary" onclick="$('csvImport').click()">Import CSV</button></div>
+ <input type="file" id="csvImport" accept=".csv,text/csv" class="hidden" onchange="importCSV(this)">
  <label>Search<input id="search" placeholder="Name, mobile, order ID, city" oninput="renderOrders()"></label>
  <div class="formgrid"><label>Type<select id="typeFilter" onchange="renderOrders()"><option>All</option><option>Personal</option><option>Business</option></select></label><label>Status<select id="statusFilter" onchange="renderOrders()"><option>All</option><option>Ordered</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option><option>Returned</option></select></label></div>
  <div class="title">Saved orders <span id="order-count" class="muted"></span></div><div class="card" id="order-list"></div>
@@ -162,8 +239,8 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
  </div>
  <div class="title">Orders by size</div><div class="card" id="size-orders"></div>
  <div class="title">Sales value by size</div><div class="card" id="size-sales"></div>
- <div class="title">Export</div><div class="card actions"><button onclick="exportCSV()">Export Excel-compatible CSV</button><button class="secondary" onclick="printReport()">Save PDF / Print report</button></div>
- <p class="note">CSV opens in Excel or Numbers. For PDF, use Safari's Share → Print, then save/share the PDF preview.</p>
+ <div class="title">Export</div><div class="card actions"><button onclick="exportCSV()">Export Excel-compatible CSV</button><button class="secondary" onclick="$('csvImport').click()">Import CSV backup</button><button class="secondary" onclick="printReport()">Save PDF / Print report</button></div>
+ <p class="note">CSV opens in Excel or Numbers. Import CSV adds orders from a CSV exported by this app; orders already in the app (same Order ID) are skipped. For PDF, use Safari's Share → Print, then save/share the PDF preview.</p>
 </section>
 <section id="reviews" class="hidden">
  <div class="title" style="margin-top:0">Google Review Tracker</div>
@@ -213,7 +290,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
   <div id="courierHistory" class="note" style="margin-top:12px"></div>
  </div>
 </section>
-<footer class="note">Order records are stored only in this browser on this iPhone. Export a CSV backup regularly. Clearing Safari website data or removing the web app can erase local records.</footer>
+<footer class="note" id="storageNote">Order records are stored only in this browser on this iPhone. Export a CSV backup regularly. Clearing Safari website data or removing the web app can erase local records.</footer>
 </main>
 <nav>
  <button id="tab-home" class="active" onclick="showTab('home')">⌂<br>Home</button>
@@ -234,12 +311,13 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
  <div class="actions" style="margin-top:14px"><button class="secondary" onclick="closeStatusDialog()">Cancel</button><button onclick="saveStatusChange()">Save status</button></div>
 </dialog>
 
+<script src="vendor/supabase-js-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
 <script>
-const KEY='sports-saman-order-tracker-v3';
-let orders=[];let editingOrderId=null;try{orders=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+let orders=[];let editingOrderId=null;
 const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(n)||0);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const save=()=>localStorage.setItem(KEY,JSON.stringify(orders));
 const today=()=>new Date().toISOString().slice(0,10);
 const businessQuotes=[
  'Every order is a promise. Keep it well, and trust will bring the next one.',
@@ -274,29 +352,46 @@ const businessQuotes=[
  'Today is another chance to make one customer’s experience better.',
  'Build something you are proud to put your name on.'
 ];
-function showDailyQuote(){const now=new Date(),start=new Date(now.getFullYear(),0,0),day=Math.floor((now-start)/86400000),idx=(day-1)%businessQuotes.length;$('dailyQuoteText').textContent='“'+businessQuotes[idx]+'”';$('dailyQuoteDate').textContent='DAILY REMINDER · '+now.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}
-function enterApp(){document.body.classList.add('entered');showTab('home')}
+function showDailyQuote(){const now=new Date(),start=new Date(now.getFullYear(),0,0),day=Math.floor((now-start)/86400000),idx=(day-1)%businessQuotes.length;$('dailyQuoteText').textContent='“'+businessQuotes[idx]+'”';$('dailyQuoteDate').textContent='Thought for today · '+now.toLocaleDateString('en-IN',{day:'numeric',month:'long'})}
+function enterApp(){openApp('home')}
+function openApp(tab){document.body.classList.add('entered');showTab(tab)}
+function renderLanding(){
+ const ym=today().slice(0,7);
+ $('l-pending').textContent=orders.filter(o=>['Ordered','Shipped'].includes(o.status)).length;
+ $('l-month').textContent=money(orders.filter(o=>o.date?.slice(0,7)===ym).reduce((a,o)=>a+(Number(o.amount)||0),0));
+}
 function showTab(t){['home','label','orders','reports','courier','reviews'].forEach(x=>{$(x).classList.toggle('hidden',x!==t);$('tab-'+x).classList.toggle('active',x===t)});if(t==='home')renderHome();if(t==='orders')renderOrders();if(t==='reports')renderReports();if(t==='label')updatePreview();if(t==='courier')loadCourierSettings();if(t==='reviews')loadReviewSettings()}
 function fieldValue(text,keys){
  const lines=text.split(/\r?\n/);
+ // Match the most specific label first (e.g. "Mobile No" before "Mobile").
+ const ordered=[...keys].sort((a,b)=>b.length-a.length);
  for(let i=0;i<lines.length;i++){
   const line=lines[i].trim();
-  for(const key of keys){
-   const re=new RegExp('^\\s*(?:[-•*]?\\s*)'+key+'\\s*[-:：]\\s*(.*)$','i');
+  for(const key of ordered){
+   const re=new RegExp('^\\s*(?:[-•*]?\\s*)'+key.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')+'\\s*[-:：]\\s*(.*)$','i');
    const m=line.match(re);if(m)return m[1].trim();
   }
  }
  return '';
+}
+function normalizeMobile(value){
+ // Strip repeated field labels that may have been pasted into the value itself.
+ let v=String(value||'').trim();
+ for(let i=0;i<3;i++) v=v.replace(/^\s*(?:(?:mobile(?:\s*no\.?)?|phone(?:\s*no\.?)?|contact)\s*[-:：]?\s*)/i,'');
+ let digits=v.replace(/\\D/g,'');
+ if(digits.length===12 && digits.startsWith('91')) digits=digits.slice(2);
+ return digits;
 }
 function parseAddress(){
  const raw=$('raw').value;
  const map={
   name:['name','customer name','to'],address:['address','full address','street address'],
   landmark:['landmark','near'],pin:['pin code','pincode','pin','postal code','zip'],
-  city:['city','town'],state:['state'],mobile:['mobile','mobile no','mobile no.','phone','contact'],
+  city:['city','town'],state:['state'],mobile:['mobile no.','mobile no','mobile','phone no.','phone no','phone','contact'],
   email:['email','email id','e-mail'],size:['size']
  };
  for(const [id,keys] of Object.entries(map))$('f-'+id).value=fieldValue(raw,keys);
+ $('f-mobile').value=normalizeMobile($('f-mobile').value);
  // If a field is not explicitly labelled, look for a standalone Indian 6-digit PIN and 10-digit mobile.
  if(!$('f-pin').value){const m=raw.match(/\b\d{6}\b/);if(m)$('f-pin').value=m[0]}
  if(!$('f-mobile').value){const m=raw.match(/(?:\+91[\s-]?)?[6-9]\d{9}\b/);if(m)$('f-mobile').value=m[0]}
@@ -304,38 +399,98 @@ function parseAddress(){
  updatePreview();
  alert('Address extraction finished. Please review every field and correct anything that is missing or incorrect.');
 }
-function getFields(){return Object.fromEntries(['name','address','landmark','pin','city','state','mobile','email','size'].map(k=>[k,$('f-'+k).value.trim()]))}
+function getFields(){const f=Object.fromEntries(['name','address','landmark','pin','city','state','mobile','email','size'].map(k=>[k,$('f-'+k).value.trim()]));f.mobile=normalizeMobile(f.mobile);$('f-mobile').value=f.mobile;return f}
 function addressLines(f){
- const l1=f.address;
- const l2=[f.landmark,f.city].filter(Boolean).join(', ');
- const l3=[f.state,f.pin].filter(Boolean).join(' - ');
- return [l1,l2,l3];
+ // Combine address components into one flowing block so available line space
+ // is used before wrapping. Continuation lines align to the left writing edge.
+ const locality=[f.landmark,f.city,f.state].filter(Boolean).join(', ');
+ const tail=[locality,f.pin].filter(Boolean).join(' - ');
+ return [[f.address,tail].filter(Boolean).join(', ')];
+}
+// Label geometry in label-template.jpg pixel units (853 x 1280).
+const LABEL_W=853, LABEL_H=1280, LABEL_FONT=32, LABEL_MIN_FONT=18;
+const RULE_GAP=9;                 // baseline sits this far above its rule so letter tails clear it
+const ADDR_FIRST={x:228,w:563}, ADDR_MORE={x:68,w:716};
+const TEMPLATE_ADDR_RULES=[231,304,385], TEMPLATE_MOBILE_RULE=462;
+const MAX_MOBILE_RULE=535;        // lowest the MOBILE NO rule may sit inside the white "To" panel
+const COVER={x:14,y:237,w:824,h:312};            // white panel area below the first address rule
+const RULE_SLICE={x:14,y:300,w:824,h:11,rule:304};    // a blank address rule copied from the template
+const MOBILE_SLICE={x:14,y:436,w:824,h:34,rule:462};  // the "MOBILE NO:" heading and its rule
+let measureCtx, labelLayout=null;
+function textWidth(text,size){
+ measureCtx=measureCtx||document.createElement('canvas').getContext('2d');
+ measureCtx.font='700 '+size+'px Arial, Helvetica, sans-serif';
+ return measureCtx.measureText(text).width;
+}
+function wrapAddress(text,size){
+ // Greedy word wrap: first line after "ADDRESS:", every further line full width.
+ const words=String(text||'').split(/\s+/).filter(Boolean),lines=[];let line='';
+ const width=i=>(i===0?ADDR_FIRST.w:ADDR_MORE.w)*0.98;
+ for(const word of words){
+  const test=line?line+' '+word:word;
+  if(!line||textWidth(test,size)<=width(lines.length)){line=test;continue}
+  lines.push(line);line=word;
+ }
+ if(line)lines.push(line);
+ return lines.length?lines:[''];
+}
+function layoutLabel(f){
+ // Up to three address lines use the template's own rules. A longer address gets extra rules:
+ // the panel below the first rule is redrawn with evenly spaced rules and the MOBILE NO row moves
+ // down. The font only shrinks if even that cannot fit the address inside the panel.
+ const text=addressLines(f)[0];
+ let size=LABEL_FONT,lines,rules,mobileRule,custom=false;
+ for(;;){
+  lines=wrapAddress(text,size);
+  if(lines.length<=3){rules=TEMPLATE_ADDR_RULES.slice(0,lines.length);mobileRule=TEMPLATE_MOBILE_RULE;break}
+  const step=Math.min(73,(MAX_MOBILE_RULE-TEMPLATE_ADDR_RULES[0])/lines.length);
+  if(step>=size*1.55||size<=LABEL_MIN_FONT){
+   custom=true;rules=lines.map((_,i)=>TEMPLATE_ADDR_RULES[0]+i*step);mobileRule=TEMPLATE_ADDR_RULES[0]+lines.length*step;break;
+  }
+  size-=0.5;
+ }
+ const fields=[{id:'p-name',text:f.name.toUpperCase(),x:209,w:605,base:162-RULE_GAP,size:LABEL_FONT}];
+ lines.forEach((t,i)=>fields.push({text:t,...(i===0?ADDR_FIRST:ADDR_MORE),base:rules[i]-RULE_GAP,size,address:true}));
+ fields.push({id:'p-mobile',text:f.mobile,x:244,w:546,base:mobileRule-RULE_GAP,size:LABEL_FONT});
+ const slices=custom?[...rules.slice(1).map(r=>({...RULE_SLICE,dy:r-(RULE_SLICE.rule-RULE_SLICE.y)})),
+  {...MOBILE_SLICE,dy:mobileRule-(MOBILE_SLICE.rule-MOBILE_SLICE.y)}]:[];
+ return {fields,cover:custom?COVER:null,slices};
 }
 function updatePreview(){
- const f=getFields(),lines=addressLines(f);
- $('p-name').textContent=f.name.toUpperCase();
- $('p-address1').textContent=lines[0];
- $('p-address2').textContent=lines[1];
- $('p-address3').textContent=lines[2];
- $('p-mobile').textContent=f.mobile;
- requestAnimationFrame(layoutWrappedLabel);
+ const L=labelLayout=layoutLabel(getFields());
+ const pw=n=>(n/LABEL_W*100).toFixed(4)+'%',ph=n=>(n/LABEL_H*100).toFixed(4)+'%',cq=n=>(n/LABEL_W*100).toFixed(4)+'cqw';
+ const extra=$('p-extra');extra.innerHTML='';
+ if(L.cover){const c=document.createElement('div');c.className='label-cover';Object.assign(c.style,{left:pw(L.cover.x),top:ph(L.cover.y),width:pw(L.cover.w),height:ph(L.cover.h)});extra.append(c)}
+ L.slices.forEach(sl=>{
+  const d=document.createElement('div'),im=document.createElement('img');
+  d.className='label-slice';im.src='label-template.jpg';im.alt='';
+  Object.assign(d.style,{left:pw(sl.x),top:ph(sl.dy),width:pw(sl.w),height:ph(sl.h)});
+  Object.assign(im.style,{width:(LABEL_W/sl.w*100).toFixed(4)+'%',left:(-sl.x/sl.w*100).toFixed(4)+'%',top:(-sl.y/sl.h*100).toFixed(4)+'%'});
+  d.append(im);extra.append(d);
+ });
+ const addr=$('p-address');addr.innerHTML='';
+ L.fields.forEach(fd=>{
+  let el=fd.id?$(fd.id):null;
+  if(!el){el=document.createElement('div');el.className='label-text';addr.append(el)}
+  el.textContent=fd.text;
+  Object.assign(el.style,{left:pw(fd.x),width:pw(fd.w),fontSize:cq(fd.size),bottom:`calc(${ph(LABEL_H-fd.base)} - var(--label-descent)*1em)`});
+ });
+ measureLabelDescent();
 }
-function layoutWrappedLabel(){
- // Keep the chosen label font size fixed. Long street addresses wrap to extra lines;
- // the following address rows and mobile row move down instead of shrinking text.
- const first=$('p-address1'); if(!first)return;
- const base=parseFloat(getComputedStyle(first).fontSize)||26;
- first.style.fontSize=base+'px';
- const lineHeight=base*1.12;
- const naturalLines=Math.max(1,Math.ceil(first.scrollHeight/lineHeight));
- const extra=(naturalLines-1)*lineHeight;
- const sheet=$('preview');
- const pct=extra/(sheet.getBoundingClientRect().height||1)*100;
- $('p-address2').style.top=(21.65+pct)+'%';
- $('p-address3').style.top=(27.95+pct)+'%';
- $('p-mobile').style.top=(34.45+pct)+'%';
- ['p-name','p-address1','p-address2','p-address3','p-mobile'].forEach(id=>{$(id).style.fontSize=base+'px'});
+function measureLabelDescent(){
+ // Fonts differ between devices (Arial, Helvetica, Liberation Sans...), so measure how far the
+ // text box extends below the baseline in this browser instead of assuming it.
+ const el=$('p-mobile'),sheet=$('preview');if(!el||!sheet)return;
+ const probe=document.createElement('span');probe.textContent='0';probe.style.visibility='hidden';
+ const mark=document.createElement('span');mark.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
+ el.append(probe,mark);
+ const box=el.getBoundingClientRect(),base=mark.getBoundingClientRect().bottom,size=parseFloat(getComputedStyle(el).fontSize)||1;
+ probe.remove();mark.remove();
+ const d=(box.bottom-base)/size;
+ if(box.height>0&&isFinite(d)&&d>=0&&d<1)sheet.style.setProperty('--label-descent',d.toFixed(4));
 }
+function layoutWrappedLabel(){updatePreview()}
+
 function fitLabelText(){layoutWrappedLabel()}
 window.addEventListener('beforeprint',fitLabelText);
 function customerKey(o){
@@ -353,13 +508,15 @@ function customerOrderNumber(o){
 }
 function saveLabelOrder(){
  const f=getFields();
+ if(Store.enabled&&!navigator.onLine){alert('No internet connection. Connect and try again; nothing was saved.');return}
  if(!f.name||!f.address||!f.mobile){alert('Please enter at least Name, Address and Mobile number before saving.');return}
  const amount=Number($('f-amount').value||0);
  const customerKeyValue=(f.mobile||'').replace(/\D/g,'') || (f.name.trim().toLowerCase()+'|'+f.pin.trim());
  const customerOrderNo=orders.filter(x=>customerKey(x)===customerKeyValue).length+1;
  const o={id:crypto.randomUUID(),date:today(),createdAt:Date.now(),customerOrderNumber:customerOrderNo,product:$('f-product').value.trim(),name:f.name,address:f.address,landmark:f.landmark,pin:f.pin,city:f.city,state:f.state,mobile:f.mobile,email:f.email,size:f.size,amount,type:$('f-type').value,platform:$('f-platform').value,payment:$('f-payment').value,status:$('f-status').value,labelSaved:true,printed:false,orderId:'SS-'+Date.now().toString().slice(-8)};
- orders.unshift(o);save();renderHome();renderOrders();renderReports();
- alert('Order and shipping label saved. This is customer order #'+customerOrderNo+'.');
+ const btn=document.activeElement;if(btn&&btn.tagName==='BUTTON')btn.disabled=true;
+ Store.addOrder(o).then(()=>alert('Order and shipping label saved'+(Store.enabled?' for the team':'')+'. This is customer order #'+customerOrderNo+'.'))
+  .catch(e=>alert(e.message)).finally(()=>{if(btn)btn.disabled=false});
 }
 async function downloadLabelPDF(){
  updatePreview();
@@ -370,32 +527,12 @@ async function downloadLabelPDF(){
   const canvas=document.createElement('canvas');canvas.width=w*scale;canvas.height=h*scale;
   const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(img,0,0,canvas.width,canvas.height);
-  const sheetRect=sheet.getBoundingClientRect();
-  ['p-name','p-address1','p-address2','p-address3','p-mobile'].forEach(id=>{
-   const el=$(id),r=el.getBoundingClientRect(),cs=getComputedStyle(el);
-   const x=(r.left-sheetRect.left)/sheetRect.width*canvas.width;
-   const y=(r.top-sheetRect.top)/sheetRect.height*canvas.height;
-   const maxW=r.width/sheetRect.width*canvas.width;
-   let fs=(parseFloat(cs.fontSize)||12)*canvas.width/sheetRect.width;
-   const weight=cs.fontWeight==='bold'||Number(cs.fontWeight)>=600?'700':'400';
-   ctx.font=weight+' '+fs+'px Arial, Helvetica, sans-serif';
-   const text=el.textContent||'';
-   ctx.fillStyle='#090909';ctx.textBaseline='top';
-   const words=text.split(/\s+/);let line='',lineY=y;const lineH=fs*1.12;
-   // Hanging indent: first address line begins after ADDRESS:, continuation lines
-   // begin at the left edge of the writing area.
-   const indent=id==='p-address1'?sheetRect.width*0.188:0;
-   let firstLine=true;
-   for(const word of words){
-    const test=line?line+' '+word:word;
-    const lineX=x+(firstLine?indent:0);
-    const lineMaxW=maxW-(firstLine?indent:0);
-    if(ctx.measureText(test).width>lineMaxW && line){
-     ctx.fillText(line,lineX,lineY);line=word;lineY+=lineH;firstLine=false;
-    }else{line=test}
-   }
-   if(line)ctx.fillText(line,x+(firstLine?indent:0),lineY);
-  });
+  // Draw the same layout the preview uses (extra address rules, moved MOBILE NO row, text).
+  const k=canvas.width/LABEL_W,L=labelLayout;
+  if(L.cover){ctx.fillStyle='#fff';ctx.fillRect(L.cover.x*k,L.cover.y*k,L.cover.w*k,L.cover.h*k)}
+  L.slices.forEach(sl=>ctx.drawImage(img,sl.x*w/LABEL_W,sl.y*h/LABEL_H,sl.w*w/LABEL_W,sl.h*h/LABEL_H,sl.x*k,sl.dy*k,sl.w*k,sl.h*k));
+  ctx.fillStyle='#090909';ctx.textBaseline='alphabetic';
+  L.fields.forEach(fd=>{ctx.font='700 '+(fd.size*k)+'px Arial, Helvetica, sans-serif';ctx.fillText(fd.text,fd.x*k,fd.base*k)});
   const jpeg=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not render label')),'image/jpeg',0.96));
   const jpg=new Uint8Array(await jpeg.arrayBuffer());
   const enc=s=>new TextEncoder().encode(s);
@@ -411,13 +548,13 @@ async function downloadLabelPDF(){
   offsets[5]=length;push(enc('5 0 obj\n<< /Length '+stream.length+' >>\nstream\n'));push(stream);push(enc('endstream\nendobj\n'));
   const xref=length;let table='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)table+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
   push(enc(table+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF'));
-  const pdf=new Blob(chunks,{type:'application/pdf'}),url=URL.createObjectURL(pdf),a=document.createElement('a');
-  a.href=url;a.download='Sports-Samaan-Shipping-Label.pdf';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  await shareOrDownload(new Blob(chunks,{type:'application/pdf'}),'Sports-Samaan-Shipping-Label.pdf');
  }catch(err){alert('Could not create the PDF. Please use Print label and choose Save as PDF from the iPhone print/share options.');console.error(err)}
 }
 
 function printLabel(){
+ // The installed iPhone app cannot open Safari's print dialog; the PDF share sheet includes Print.
+ if(isIOS()&&isStandalone()){downloadLabelPDF();return}
  updatePreview();
  const preview=$('preview').cloneNode(true);
  $('printRoot').innerHTML='';$('printRoot').appendChild(preview);$('printRoot').classList.remove('hidden');
@@ -443,18 +580,21 @@ function viewOrder(id){
  if(typeof dlg.showModal==='function')dlg.showModal();else{const next=prompt('Choose status: Ordered, Shipped, Delivered, Cancelled or Returned',o.status);if(next&&['Ordered','Shipped','Delivered','Cancelled','Returned'].includes(next))applyStatus(next)}
 }
 function closeStatusDialog(){const dlg=$('statusDialog');if(dlg.open)dlg.close();editingOrderId=null}
-function saveStatusChange(){const next=$('nextStatus').value;if(!['Ordered','Shipped','Delivered','Cancelled','Returned'].includes(next))return;applyStatus(next);closeStatusDialog()}
-function applyStatus(next){const o=orders.find(x=>x.id===editingOrderId);if(!o)return;o.status=next;save();renderHome();renderOrders();renderReports()}
+function saveStatusChange(){
+ const next=$('nextStatus').value,id=editingOrderId;if(!['Ordered','Shipped','Delivered','Cancelled','Returned'].includes(next))return;
+ closeStatusDialog();editingOrderId=id;applyStatus(next);editingOrderId=null;
+}
+function applyStatus(next){const id=editingOrderId;if(!orders.find(x=>x.id===id))return;Store.updateOrderStatus(id,next).catch(e=>alert(e.message))}
 function sumBy(list,key){const x={};list.forEach(o=>{const k=o[key]||'Not entered';x[k]=(x[k]||0)+1});return Object.entries(x).sort((a,b)=>b[1]-a[1])}
-function bars(el,list){const max=Math.max(1,...list.map(x=>x[1]));$(el).innerHTML=list.length?list.map(([k,v])=>`<div class="barline"><span>${esc(k)}</span><div class="barwrap"><div class="bar" style="width:${Math.max(2,v/max*100)}%"></div></div><b>${v}</b></div>`).join(''):'<div class="empty">No report data.</div>'}
-function renderMoneyBars(el,list){const max=Math.max(1,...list.map(x=>x[1]));$(el).innerHTML=list.length?list.map(([k,v])=>`<div class=\"barline\"><span>${esc(k)}</span><div class=\"barwrap\"><div class=\"bar\" style=\"width:${Math.max(2,v/max*100)}%\"></div></div><b>${money(v)}</b></div>`).join(''):'<div class=\"empty\">No report data.</div>'}
+function bars(el,list){if(!$(el))return;const max=Math.max(1,...list.map(x=>x[1]));$(el).innerHTML=list.length?list.map(([k,v])=>`<div class="barline"><span>${esc(k)}</span><div class="barwrap"><div class="bar" style="width:${Math.max(2,v/max*100)}%"></div></div><b>${v}</b></div>`).join(''):'<div class="empty">No report data.</div>'}
+function renderMoneyBars(el,list){if(!$(el))return;const max=Math.max(1,...list.map(x=>x[1]));$(el).innerHTML=list.length?list.map(([k,v])=>`<div class=\"barline\"><span>${esc(k)}</span><div class=\"barwrap\"><div class=\"bar\" style=\"width:${Math.max(2,v/max*100)}%\"></div></div><b>${money(v)}</b></div>`).join(''):'<div class=\"empty\">No report data.</div>'}
 function renderReports(){
  const years=[...new Set([new Date().getFullYear(),...orders.map(o=>Number((o.date||today()).slice(0,4)))])].sort((a,b)=>b-a),old=$('reportYear').value;
  $('reportYear').innerHTML=years.map(y=>`<option>${y}</option>`).join('');$('reportYear').value=years.includes(Number(old))?old:String(years[0]);
  const y=Number($('reportYear').value),list=orders.filter(o=>Number((o.date||today()).slice(0,4))===y);
  $('r-count').textContent=list.length;$('r-total').textContent=money(list.reduce((s,o)=>s+o.amount,0));$('r-labels').textContent=list.filter(o=>o.labelSaved).length;$('r-delivered').textContent=list.filter(o=>o.status==='Delivered').length;
  bars('monthly',Array.from({length:12},(_,i)=>[new Date(y,i,1).toLocaleString('en-IN',{month:'short'}),list.filter(o=>Number((o.date||'').slice(5,7))===i+1).length]));
- bars('statuses',sumBy(list,'status'));bars('cities',sumBy(list,'city'));bars('sizes',sumBy(list,'size'));
+ bars('statuses',sumBy(list,'status'));bars('cities',sumBy(list,'city'));
  renderGeographyAndSizes(list,y);
  const grouped=new Map();
  list.forEach(o=>{const k=customerKey(o);if(!grouped.has(k))grouped.set(k,{key:k,name:o.name||'Unnamed',mobile:o.mobile||'',orders:0,delivered:0,spend:0,lastDate:o.date||''});const c=grouped.get(k);c.orders++;if(o.status==='Delivered')c.delivered++;c.spend+=Number(o.amount)||0;if((o.date||'')>c.lastDate)c.lastDate=o.date;});
@@ -507,19 +647,135 @@ function exportCSV(){
  const keys=['orderId','date','customerOrderNumber','product','name','address','landmark','pin','city','state','mobile','email','size','amount','type','platform','payment','status','labelSaved'];
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const csv=[headers,...orders.map(o=>keys.map(k=>o[k]))].map(r=>r.map(q).join(',')).join('\r\n');
- const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='Sports-Saman-Orders.csv';a.click();URL.revokeObjectURL(url);
+ shareOrDownload(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'Sports-Saman-Orders-'+today()+'.csv');
 }
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function shareOrDownload(blob,name){
+ // In the installed iPhone app, file downloads are unreliable; the share sheet offers
+ // Save to Files, Print, WhatsApp, Mail etc. Elsewhere fall back to a normal download.
+ const file=new File([blob],name,{type:blob.type});
+ if(isIOS()&&navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}
+ }
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function parseCSV(text){
+ // RFC 4180: quoted fields, doubled quotes, commas and line breaks inside quotes.
+ const rows=[];let row=[],field='',q=false;text=text.replace(/^\ufeff/,'');
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(q){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else q=false}else field+=c;continue}
+  if(c==='"')q=true;else if(c===','){row.push(field);field=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);rows.push(row);row=[];field=''}
+  else field+=c;
+ }
+ if(field!==''||row.length){row.push(field);rows.push(row)}
+ return rows.filter(r=>r.some(v=>v.trim()!==''));
+}
+async function importCSV(input){
+ const file=input.files&&input.files[0];input.value='';if(!file)return;
+ const COLS={'Order ID':'orderId','Order Date':'date','Customer Order Number':'customerOrderNumber','Product':'product','Name':'name','Address':'address','Landmark':'landmark','PIN':'pin','City':'city','State':'state','Mobile':'mobile','Email':'email','Size':'size','Amount INR':'amount','Type':'type','Platform':'platform','Payment':'payment','Status':'status','Label Saved':'labelSaved'};
+ let rows;try{rows=parseCSV(await file.text())}catch(e){alert('Could not read that file. Choose a CSV exported from this app.');return}
+ const head=(rows.shift()||[]).map(h=>h.trim());
+ if(!head.includes('Name')||!head.includes('Order ID')){alert('This CSV is not an order export from this app. Export a CSV from the app, then import that file.');return}
+ const known=new Set(orders.map(o=>o.orderId)),list=[];let skipped=0;
+ rows.forEach((r,n)=>{
+  const o={};head.forEach((h,i)=>{if(COLS[h])o[COLS[h]]=(r[i]??'').trim()});
+  if(!o.name&&!o.mobile){skipped++;return}
+  if(o.orderId&&known.has(o.orderId)){skipped++;return}
+  o.name=o.name||'Unnamed';
+  o.orderId=o.orderId||'SS-'+Date.now().toString().slice(-8)+n;
+  o.id=crypto.randomUUID();o.amount=Number(String(o.amount||'').replace(/[^\d.]/g,''))||0;
+  o.labelSaved=String(o.labelSaved).toLowerCase()==='true';o.printed=false;
+  o.status=['Ordered','Shipped','Delivered','Cancelled','Returned'].includes(o.status)?o.status:'Ordered';
+  o.mobile=normalizeMobile(o.mobile||'');o.date=/^\d{4}-\d{2}-\d{2}$/.test(o.date||'')?o.date:today();o.createdAt=Date.parse(o.date)||0;o.customerOrderNumber=Number(o.customerOrderNumber)||undefined;
+  list.push(o);known.add(o.orderId);
+ });
+ let added=0;
+ try{added=list.length?await Store.importOrders(list):0}catch(e){alert(e.message);return}
+ skipped+=list.length-added;
+ alert(`Import finished: ${added} order${added===1?'':'s'} added`+(skipped?`, ${skipped} skipped (already saved or empty).`:'.'));
+}
+// ---------- start-up, sign-in and shared-data status ----------
+function renderAll(){
+ orders=Store.orders;
+ renderHome();renderLanding();renderOrders();renderReports();
+ if(!$('reviews').classList.contains('hidden'))renderReviewRecords();
+ if(!$('courier').classList.contains('hidden'))renderCourierHistory();
+ renderStatus();
+}
+function renderStatus(){
+ const bar=$('syncBar'),offline=Store.enabled&&!Store.online;
+ bar.classList.toggle('hidden',!offline);
+ bar.textContent=offline?'Offline: showing the last saved copy. New orders and changes need an internet connection.':'';
+ $('accountRow').innerHTML=Store.enabled&&Store.user
+  ?`<span>Shared database · signed in as ${esc(Store.user.email)}</span><button class="secondary" onclick="doSignOut()">Sign out</button>`
+  :'<span>Data is saved on this phone only.</span>';
+ $('storageNote').textContent=Store.enabled
+  ?'Orders are saved in the shared database, so everyone on the team sees the same data. A copy stays on this phone for viewing offline. Export a CSV now and then as an extra backup.'
+  :'Order records are stored only in this browser on this iPhone. Export a CSV backup regularly. Clearing Safari website data or removing the web app can erase local records.';
+ const local=Store.localDataSummary();
+ $('migrateCard').classList.toggle('hidden',!local);
+ if(local)$('migrateText').textContent=`This phone still has ${local.orders} order${local.orders===1?'':'s'}, ${local.reviews} review record${local.reviews===1?'':'s'} and ${local.checks} courier note${local.checks===1?'':'s'} from before the shared database. Upload them so the whole team can see them. Orders already uploaded are skipped.`;
+}
+function showLogin(message,isError){
+ document.body.classList.add('need-login');document.body.classList.remove('entered');
+ const m=$('loginMsg');m.textContent=message||'';m.classList.toggle('hidden',!message);m.classList.toggle('error',!!isError);
+}
+function showApp(){document.body.classList.remove('need-login');renderAll();showInstallHint()}
+async function boot(){
+ Store.onChange(renderAll);
+ window.addEventListener('store:signed-out',()=>showLogin('You have been signed out.'));
+ window.addEventListener('store:password-recovery',async()=>{
+  const p=prompt('Enter a new password (at least 8 characters):');
+  if(!p)return;if(p.length<8){alert('The password must be at least 8 characters.');return}
+  try{await Store.setNewPassword(p);alert('Password changed.')}catch(e){alert(e.message)}
+ });
+ window.addEventListener('online',()=>Store.refresh());
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Store.refresh()});
+ try{
+  const mode=await Store.init();
+  if(mode==='signed-out'){showLogin();return}
+  showApp();
+ }catch(e){
+  if(e.code==='not-member'){showLogin(`${e.email} is not on the team list yet. Ask the owner to add this email, then sign in again.`,true);return}
+  console.error(e);showLogin('Could not start: '+e.message,true);
+ }
+}
+async function doSignIn(){
+ const btn=$('loginBtn');btn.disabled=true;showLogin('');
+ try{await Store.signIn($('loginEmail').value,$('loginPassword').value);$('loginPassword').value='';showApp()}
+ catch(e){showLogin(e.code==='not-member'?`${e.email} is not on the team list yet. Ask the owner to add this email.`:e.message,true)}
+ finally{btn.disabled=false}
+}
+async function doPasswordReset(){
+ const email=$('loginEmail').value.trim();
+ if(!email){showLogin('Enter your email above, then tap Forgot password again.',true);return}
+ try{await Store.sendPasswordReset(email);showLogin('If that email has an account, a reset link is on its way. Open it on this phone.')}
+ catch(e){showLogin(e.message,true)}
+}
+async function doSignOut(){if(!confirm('Sign out of the shared database on this phone?'))return;await Store.signOut();showLogin('Signed out.')}
+async function uploadLocalData(){
+ const btn=$('migrateBtn');btn.disabled=true;
+ try{const r=await Store.uploadLocalData();alert(`Uploaded ${r.orders} order${r.orders===1?'':'s'}, ${r.reviews} review record${r.reviews===1?'':'s'} and ${r.checks} courier note${r.checks===1?'':'s'}.`)}
+ catch(e){alert(e.message)}finally{btn.disabled=false;renderStatus()}
+}
+function dismissInstall(){localStorage.setItem('sports-saman-install-hint-hidden','1');$('installCard').classList.add('hidden')}
+function showInstallHint(){if(isIOS()&&!isStandalone()&&!localStorage.getItem('sports-saman-install-hint-hidden'))$('installCard').classList.remove('hidden')}
 function printReport(){window.print()}
 
-const PICKUP_KEY='sports-saman-courier-pickup-pin-v1', COURIER_LOG_KEY='sports-saman-courier-checks-v1';
-const REVIEW_KEY='sports-saman-google-review-records-v1', REVIEW_LINK_KEY='sports-saman-google-review-link-v1';
-function getReviewRecords(){try{return JSON.parse(localStorage.getItem(REVIEW_KEY)||'[]')}catch(e){return []}}
-function loadReviewSettings(){$('googleReviewLink').value=localStorage.getItem(REVIEW_LINK_KEY)||'';renderReviewRecords()}
-function saveGoogleReviewLink(){const u=$('googleReviewLink').value.trim();if(u&&!/^https:\/\//i.test(u)){alert('Please enter a valid https:// Google review link.');return}localStorage.setItem(REVIEW_LINK_KEY,u);$('reviewMsg').textContent='Google review link saved on this iPhone.'}
-function openGoogleReviewLink(){const u=localStorage.getItem(REVIEW_LINK_KEY)||$('googleReviewLink').value.trim();if(!u){alert('Save your Google review link first.');return}window.open(u,'_blank','noopener')}
-function saveReviewRecord(){const name=$('reviewName').value.trim(),mobile=$('reviewMobile').value.replace(/\D/g,'');if(!name&&!mobile){alert('Enter at least a customer name or mobile number.');return}const rows=getReviewRecords();rows.unshift({id:Date.now(),name,mobile,orderId:$('reviewOrderId').value.trim(),status:$('reviewStatus').value,note:$('reviewNote').value.trim(),date:new Date().toISOString()});localStorage.setItem(REVIEW_KEY,JSON.stringify(rows));$('reviewName').value='';$('reviewMobile').value='';$('reviewOrderId').value='';$('reviewNote').value='';$('reviewMsg').textContent='Review status saved on this iPhone.';renderReviewRecords()}
-function renderReviewRecords(){const rows=getReviewRecords(),q=($('reviewSearch')?.value||'').toLowerCase();const filtered=rows.filter(x=>[x.name,x.mobile,x.orderId,x.status].join(' ').toLowerCase().includes(q));const count=s=>rows.filter(x=>x.status===s).length;$('rv-requested').textContent=count('Requested');$('rv-posted').textContent=count('Posted - customer confirmed');$('rv-pending').textContent=count('Requested');$('rv-notposted').textContent=count('Not posted');$('reviewRecords').innerHTML=filtered.length?filtered.map(x=>`<div style="padding:11px 0;border-bottom:1px solid var(--line)"><b>${esc(x.name||'Customer')}</b> · ${esc(x.status)}<div class="muted">${esc(x.mobile||'No mobile')} ${x.orderId?' · Order '+esc(x.orderId):''}</div><div class="muted">${new Date(x.date).toLocaleString()}</div>${x.note?`<div class="note">${esc(x.note)}</div>`:''}<button class="secondary" style="margin-top:7px" onclick="deleteReviewRecord(${x.id})">Delete record</button></div>`).join(''):'<div class="empty">No review records yet.</div>'}
-function deleteReviewRecord(id){if(!confirm('Delete this review record?'))return;localStorage.setItem(REVIEW_KEY,JSON.stringify(getReviewRecords().filter(x=>x.id!==id)));renderReviewRecords()}
+const savedWhere=()=>Store.enabled?'for the team':'on this phone';
+const pickupPin=()=>Store.setting('pickup_pin','382424');
+function getReviewRecords(){return Store.reviews}
+function loadReviewSettings(){$('googleReviewLink').value=Store.setting('google_review_link');renderReviewRecords()}
+function saveGoogleReviewLink(){const u=$('googleReviewLink').value.trim();if(u&&!/^https:\/\//i.test(u)){alert('Please enter a valid https:// Google review link.');return}Store.setSetting('google_review_link',u).then(()=>{$('reviewMsg').textContent='Google review link saved '+savedWhere()+'.'}).catch(e=>alert(e.message))}
+function openGoogleReviewLink(){const u=Store.setting('google_review_link')||$('googleReviewLink').value.trim();if(!u){alert('Save your Google review link first.');return}window.open(u,'_blank','noopener')}
+function saveReviewRecord(){const name=$('reviewName').value.trim(),mobile=$('reviewMobile').value.replace(/\D/g,'');if(!name&&!mobile){alert('Enter at least a customer name or mobile number.');return}Store.addReview({name,mobile,orderId:$('reviewOrderId').value.trim(),status:$('reviewStatus').value,note:$('reviewNote').value.trim(),date:new Date().toISOString()}).then(()=>{$('reviewName').value='';$('reviewMobile').value='';$('reviewOrderId').value='';$('reviewNote').value='';$('reviewMsg').textContent='Review status saved '+savedWhere()+'.';renderReviewRecords()}).catch(e=>alert(e.message))}
+function renderReviewRecords(){const rows=getReviewRecords(),q=($('reviewSearch')?.value||'').toLowerCase();const filtered=rows.filter(x=>[x.name,x.mobile,x.orderId,x.status].join(' ').toLowerCase().includes(q));const count=s=>rows.filter(x=>x.status===s).length;$('rv-requested').textContent=count('Requested');$('rv-posted').textContent=count('Posted - customer confirmed');$('rv-pending').textContent=count('Requested');$('rv-notposted').textContent=count('Not posted');$('reviewRecords').innerHTML=filtered.length?filtered.map(x=>`<div style="padding:11px 0;border-bottom:1px solid var(--line)"><b>${esc(x.name||'Customer')}</b> · ${esc(x.status)}<div class="muted">${esc(x.mobile||'No mobile')} ${x.orderId?' · Order '+esc(x.orderId):''}</div><div class="muted">${new Date(x.date).toLocaleString()}</div>${x.note?`<div class="note">${esc(x.note)}</div>`:''}<button class="secondary" style="margin-top:7px" onclick="deleteReviewRecord('${esc(x.id)}')">Delete record</button></div>`).join(''):'<div class="empty">No review records yet.</div>'}
+function deleteReviewRecord(id){id=String(id);if(!confirm('Delete this review record?'))return;Store.deleteReview(id).then(renderReviewRecords).catch(e=>alert(e.message))}
 const courierSites=[
  ['Professional Courier','https://www.tpcindia.com/Network.aspx','Network search by destination PIN / area'],
  ['Shree Anjani Courier','https://www.shreeanjanicourier.com/network.php','Network / regional offices; confirm delivery with local centre'],
@@ -528,15 +784,17 @@ const courierSites=[
  ['Shree Maruti Courier','https://shreemaruti.com/','Branch locator and personal-courier route check'],
  ['Shree Mahavir Courier','https://shreemahavircourier.in/','Find our Outlet by centre / PIN']
 ];
-function loadCourierSettings(){const pin=localStorage.getItem(PICKUP_KEY)||'382424';$('pickupPin').value=pin;renderCourierLinks();renderCourierHistory()}
-function savePickupPin(){const p=$('pickupPin').value.replace(/\D/g,'');if(!/^\d{6}$/.test(p)){alert('Enter a valid 6-digit pickup PIN.');return}localStorage.setItem(PICKUP_KEY,p);$('pickupPin').value=p;$('courierMsg').textContent='Pickup PIN saved: '+p;renderCourierLinks()}
+function loadCourierSettings(){$('pickupPin').value=pickupPin();renderCourierLinks();renderCourierHistory()}
+function savePickupPin(){const p=$('pickupPin').value.replace(/\D/g,'');if(!/^\d{6}$/.test(p)){alert('Enter a valid 6-digit pickup PIN.');return}Store.setSetting('pickup_pin',p).then(()=>{$('pickupPin').value=p;$('courierMsg').textContent='Pickup PIN saved '+savedWhere()+': '+p;renderCourierLinks()}).catch(e=>alert(e.message))}
 function renderCourierLinks(){const p=$('deliveryPin').value.replace(/\D/g,'');$('courierLinks').innerHTML=courierSites.map(([n,u,d])=>`<div class="order"><div><b>${esc(n)}</b><div class="muted">${esc(d)}</div></div><button class="secondary" onclick="window.open('${u}','_blank','noopener')">Open</button></div>`).join('');}
-function openCourierLookups(){const d=$('deliveryPin').value.replace(/\D/g,'');if(!/^\d{6}$/.test(d)){alert('Enter a valid 6-digit customer PIN code first.');return}const p=localStorage.getItem(PICKUP_KEY)||'382424';$('courierMsg').textContent='Pickup '+p+' → Destination '+d+'. Open each official lookup and verify delivery coverage; some pages may require manual entry.';renderCourierLinks();window.open('https://www.tpcindia.com/Network.aspx','_blank','noopener')}
-function saveCourierCheck(){const d=$('deliveryPin').value.replace(/\D/g,'');if(!/^\d{6}$/.test(d)){alert('Enter a valid 6-digit customer PIN code first.');return}const arr=JSON.parse(localStorage.getItem(COURIER_LOG_KEY)||'[]');arr.unshift({courier:$('checkedCourier').value,result:$('checkedResult').value,pickup:localStorage.getItem(PICKUP_KEY)||'382424',delivery:d,note:$('courierNote').value,date:new Date().toISOString()});localStorage.setItem(COURIER_LOG_KEY,JSON.stringify(arr));$('courierNote').value='';renderCourierHistory();alert('Verification note saved on this iPhone.')}
-function renderCourierHistory(){const arr=JSON.parse(localStorage.getItem(COURIER_LOG_KEY)||'[]');$('courierHistory').innerHTML=arr.length?arr.slice(0,20).map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(x.courier)}</b> · ${esc(x.result)}<br>PIN ${esc(x.pickup)} → ${esc(x.delivery)}<br>${new Date(x.date).toLocaleString()} ${esc(x.note||'')}</div>`).join(''):'No verification notes saved yet.'}
+function openCourierLookups(){const d=$('deliveryPin').value.replace(/\D/g,'');if(!/^\d{6}$/.test(d)){alert('Enter a valid 6-digit customer PIN code first.');return}const p=pickupPin();$('courierMsg').textContent='Pickup '+p+' → Destination '+d+'. Open each official lookup and verify delivery coverage; some pages may require manual entry.';renderCourierLinks();window.open('https://www.tpcindia.com/Network.aspx','_blank','noopener')}
+function saveCourierCheck(){const d=$('deliveryPin').value.replace(/\D/g,'');if(!/^\d{6}$/.test(d)){alert('Enter a valid 6-digit customer PIN code first.');return}Store.addCourierCheck({courier:$('checkedCourier').value,result:$('checkedResult').value,pickup:pickupPin(),delivery:d,note:$('courierNote').value,date:new Date().toISOString()}).then(()=>{$('courierNote').value='';renderCourierHistory();alert('Verification note saved '+savedWhere()+'.')}).catch(e=>alert(e.message))}
+function renderCourierHistory(){const arr=Store.checks;$('courierHistory').innerHTML=arr.length?arr.slice(0,20).map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(x.courier)}</b> · ${esc(x.result)}<br>PIN ${esc(x.pickup)} → ${esc(x.delivery)}<br>${new Date(x.date).toLocaleString()} ${esc(x.note||'')}</div>`).join(''):'No verification notes saved yet.'}
 
 showDailyQuote();
-renderHome();
+boot();
+// Ask the browser not to clear saved orders when storage is low.
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
