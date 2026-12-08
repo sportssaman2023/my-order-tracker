@@ -20,7 +20,15 @@ header{padding:17px 18px 12px;position:sticky;top:0;background:var(--bg);z-index
 main{padding:15px;max-width:800px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.metric small{color:var(--muted);display:block;margin-bottom:7px}.metric strong{font-size:21px}
 button,input,select,textarea{font:inherit}button{border:0;border-radius:11px;padding:12px 14px;background:var(--accent);color:white;font-weight:650;cursor:pointer}.secondary{background:var(--soft);color:var(--accent)}.danger{background:#fee2e2;color:#991b1b}.full{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
 nav{position:fixed;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);z-index:4}nav button{background:transparent;color:var(--muted);padding:8px 2px;font-size:11px}nav button.active{color:var(--accent);background:var(--soft)}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:5px}label{display:block;font-size:13px;color:var(--muted);margin:10px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.wide{grid-column:1/-1}.title{font-weight:750;margin:19px 0 9px}.muted,.sub{color:var(--muted);font-size:12px}.order{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.order:last-child{border:0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--soft);color:var(--accent);font-size:11px;margin-top:4px}.status{font-size:12px;font-weight:700}.Delivered{color:var(--good)}.Cancelled,.Returned{color:var(--bad)}.Ordered,.Shipped{color:var(--warn)}.hidden{display:none!important}.empty{text-align:center;padding:25px;color:var(--muted)}.barline{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12px}.barline span:first-child{width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.barwrap{flex:1;background:var(--line);border-radius:10px}.bar{height:8px;border-radius:10px;background:var(--accent)}dialog{width:min(96vw,650px);max-height:90vh;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);padding:16px}dialog::backdrop{background:#0009}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:8px}.dialoghead h2{font-size:19px;margin:0}.note{font-size:12px;color:var(--muted);line-height:1.5}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:5px}label{display:block;font-size:13px;color:var(--muted);margin:10px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.wide{grid-column:1/-1}.title{font-weight:750;margin:19px 0 9px}.muted,.sub{color:var(--muted);font-size:12px}.order{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.order:last-child{border:0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--soft);color:var(--accent);font-size:11px;margin-top:4px}.status{font-size:12px;font-weight:700}.Delivered{color:var(--good)}.Cancelled,.Returned{color:var(--bad)}.Ordered,.Shipped{color:var(--warn)}.hidden{display:none!important}
+.pin-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pin-row label{margin:0 0 8px}.pin-row input{font-size:18px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.cov{padding:12px 0;border-bottom:1px solid var(--line)}.cov:last-child{border:0;padding-bottom:2px}.cov:first-child{padding-top:2px}
+.cov-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.cov-head b{min-width:0}
+.badge{flex:none;font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.badge.yes{background:#dcfce7;color:#166534}.badge.no{background:#fee2e2;color:#991b1b}.badge.maybe{background:#fef3c7;color:#92400e}.badge.none{background:var(--soft);color:var(--muted)}
+@media(prefers-color-scheme:dark){.badge.yes{background:#123524;color:#86efac}.badge.no{background:#3b1414;color:#fca5a5}.badge.maybe{background:#3a2e10;color:#fcd34d}}
+.cov .sub{margin-top:3px}.cov-actions{display:flex;gap:6px;margin-top:8px}.cov-actions button{flex:1;padding:8px 6px;font-size:13px}
+.cov-summary{font-size:14px;margin:0 0 4px}.order-dialog{overflow:auto}#orderEdit .actions{position:sticky;bottom:-16px;margin:6px -16px -16px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}.order-summary{font-size:14px;line-height:1.5;margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.order-summary .sub{margin-top:4px}.empty{text-align:center;padding:25px;color:var(--muted)}.barline{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12px}.barline span:first-child{width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.barwrap{flex:1;background:var(--line);border-radius:10px}.bar{height:8px;border-radius:10px;background:var(--accent)}dialog{width:min(96vw,650px);max-height:90vh;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);padding:16px}dialog::backdrop{background:#0009}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:8px}.dialoghead h2{font-size:19px;margin:0}.note{font-size:12px;color:var(--muted);line-height:1.5}
 .label-preview-wrap{overflow:auto;background:#d8dce4;padding:10px;border-radius:12px}
 .label-sheet{position:relative;width:min(100%,420px);aspect-ratio:853/1280;margin:auto;background:white;container-type:inline-size}
 .label-sheet img{width:100%;height:100%;display:block}
@@ -69,7 +77,13 @@ body.need-login #landing,body.need-login header,body.need-login main,body.need-l
 #login .landing-inner{justify-content:center}
 .login-card{background:var(--l-card);border:1px solid var(--l-line);border-radius:16px;padding:18px}
 .login-card label{color:var(--l-muted);margin:0 0 12px}
+.login-card label[for]{margin:0}
 .login-card input{background:var(--l-bg);color:var(--l-ink);border-color:var(--l-line);font-size:16px}
+.pw-wrap{position:relative;margin:5px 0 16px}
+.pw-wrap input{margin:0;padding-right:52px}
+.pw-toggle{position:absolute;top:0;right:0;width:48px;height:100%;padding:0;display:grid;place-items:center;background:none;color:var(--l-muted);border-radius:0 10px 10px 0}
+.pw-toggle:focus-visible{outline:2px solid var(--l-brand);outline-offset:-2px}
+.pw-toggle[aria-pressed="false"] .eye-slash{display:none}
 .login-msg{font-size:14px;line-height:1.45;margin:0 0 12px;color:var(--l-muted)}
 .login-msg.error{color:#b42318}
 @media(prefers-color-scheme:dark){.login-msg.error{color:#f97066}}
@@ -101,7 +115,8 @@ button:disabled{opacity:.6;cursor:progress}
   <form class="login-card" id="loginForm" onsubmit="event.preventDefault();doSignIn()">
    <p class="login-msg hidden" id="loginMsg" role="alert"></p>
    <label>Email<input id="loginEmail" type="email" autocomplete="username" inputmode="email" required></label>
-   <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+   <label for="loginPassword">Password</label>
+   <div class="pw-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required><button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" aria-pressed="false" aria-controls="loginPassword" onclick="togglePassword()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18"/></svg></button></div>
    <button class="landing-start" id="loginBtn" type="submit">Sign in</button>
    <button class="link-btn" type="button" onclick="doPasswordReset()">Forgot password?</button>
   </form>
@@ -270,25 +285,29 @@ button:disabled{opacity:.6;cursor:progress}
  <div class="card"><label>Search customer<input id="reviewSearch" placeholder="Search name, mobile or order ID" oninput="renderReviewRecords()"></label><div id="reviewRecords"></div></div>
 </section>
 <section id="courier" class="hidden">
- <div class="title" style="margin-top:0">Courier Serviceability Checker</div>
+ <div class="title" style="margin-top:0">Courier checker</div>
  <div class="card">
-  <p class="note">Use your shop PIN as the default origin. The checker opens each courier’s official network or branch lookup. A nearby branch is not proof of home-delivery serviceability, so record results only after the courier confirms coverage.</p>
-  <label>Pickup PIN code (saved on this iPhone)<input id="pickupPin" inputmode="numeric" maxlength="6" value="382424" /></label>
-  <button class="secondary full" onclick="savePickupPin()">Save pickup PIN</button>
-  <label>Customer delivery PIN code<input id="deliveryPin" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit destination PIN" /></label>
-  <button class="full" onclick="openCourierLookups()">Open courier lookup pages</button>
-  <p class="note" id="courierMsg">Default pickup PIN: 382424</p>
+  <div class="pin-row">
+   <label>From PIN (pickup)<input id="pickupPin" inputmode="numeric" maxlength="6" autocomplete="off" oninput="pinInput(this)" onchange="savePickupPin(true)"></label>
+   <label>To PIN (customer)<input id="deliveryPin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 digits" oninput="pinInput(this);checkCoverage()"></label>
+  </div>
+  <p class="note" id="pinArea" aria-live="polite" style="margin:2px 0 0">Enter the customer's PIN code to see which couriers deliver there.</p>
  </div>
- <div class="title">Courier official lookup links</div>
- <div class="card" id="courierLinks"></div>
- <div class="title">Verification notes</div>
- <div class="card">
-  <label>Courier checked<select id="checkedCourier"><option>Professional Courier</option><option>Shree Anjani Courier</option><option>Shree Tirupati Courier</option><option>DTDC</option><option>Shree Maruti Courier</option><option>Shree Mahavir Courier</option></select></label>
+ <div id="coverageBox" class="hidden">
+  <div class="title" id="coverageTitle">Couriers</div>
+  <div class="card" id="coverageList" aria-live="polite"></div>
+  <p class="note">Results come from checks your team saved. After confirming with a courier, tap <b>Delivers</b> or <b>Doesn't</b> so everyone sees it next time. "Nearby" means the courier delivered to another PIN in the same area; confirm before booking.</p>
+ </div>
+ <details class="card" style="margin-top:12px">
+  <summary><b>Add a detailed note</b></summary>
+  <label>Courier<select id="checkedCourier"></select></label>
   <label>Result<select id="checkedResult"><option>Serviceable - confirmed</option><option>Not serviceable - confirmed</option><option>Branch found - delivery unconfirmed</option><option>Manual confirmation required</option></select></label>
-  <label>Notes (optional)<textarea id="courierNote" rows="2" placeholder="Date, branch, phone confirmation, etc."></textarea></label>
-  <button class="full" onclick="saveCourierCheck()">Save verification note</button>
-  <div id="courierHistory" class="note" style="margin-top:12px"></div>
- </div>
+  <label>Notes (optional)<textarea id="courierNote" rows="2" placeholder="Branch, phone confirmation, charges, etc."></textarea></label>
+  <button class="full" onclick="saveCourierCheck()">Save note for this To PIN</button>
+ </details>
+ <div class="title">Recent checks</div>
+ <div class="card"><div id="courierHistory" class="note"></div></div>
+ <p class="note" id="courierMsg"></p>
 </section>
 <footer class="note" id="storageNote">Order records are stored only in this browser on this iPhone. Export a CSV backup regularly. Clearing Safari website data or removing the web app can erase local records.</footer>
 </main>
@@ -301,14 +320,39 @@ button:disabled{opacity:.6;cursor:progress}
  <button id="tab-reviews" onclick="showTab('reviews')">★<br>Reviews</button>
 </nav>
 <div id="printRoot" class="hidden"></div>
-<dialog id="statusDialog">
- <div class="dialoghead"><h2>Update order status</h2><button class="secondary" style="padding:6px 10px" onclick="closeStatusDialog()">✕</button></div>
- <label>Choose status
-  <select id="nextStatus">
-   <option>Ordered</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option><option>Returned</option>
-  </select>
- </label>
- <div class="actions" style="margin-top:14px"><button class="secondary" onclick="closeStatusDialog()">Cancel</button><button onclick="saveStatusChange()">Save status</button></div>
+<dialog id="statusDialog" class="order-dialog" aria-labelledby="orderDialogTitle">
+ <div class="dialoghead"><div style="min-width:0"><h2 id="orderDialogTitle">Order details</h2><div class="sub" id="orderDialogSub"></div></div><button class="secondary" style="padding:6px 10px" onclick="closeStatusDialog()" aria-label="Close">✕</button></div>
+ <div id="orderView">
+  <div class="order-summary" id="orderSummary"></div>
+  <label>Order status
+   <select id="nextStatus">
+    <option>Ordered</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option><option>Returned</option>
+   </select>
+  </label>
+  <div class="actions"><button class="secondary" onclick="closeStatusDialog()">Cancel</button><button onclick="saveStatusChange()">Save status</button></div>
+  <div class="actions" style="margin-top:10px"><button class="secondary" onclick="startEditOrder()">Edit order</button><button class="danger" id="deleteOrderBtn" onclick="deleteCurrentOrder()">Delete order</button></div>
+ </div>
+ <form id="orderEdit" class="hidden" onsubmit="event.preventDefault();saveOrderEdit()">
+  <div class="formgrid">
+   <label class="wide">Name<input id="e-name" autocomplete="off" required></label>
+   <label class="wide">Address<input id="e-address" autocomplete="off" required></label>
+   <label class="wide">Landmark<input id="e-landmark" autocomplete="off"></label>
+   <label>PIN code<input id="e-pin" inputmode="numeric" maxlength="10" autocomplete="off"></label>
+   <label>City<input id="e-city" autocomplete="off"></label>
+   <label>State<input id="e-state" autocomplete="off"></label>
+   <label>Mobile number<input id="e-mobile" inputmode="tel" autocomplete="off" required></label>
+   <label class="wide">Email<input id="e-email" type="email" autocomplete="off"></label>
+   <label>Size<input id="e-size" autocomplete="off"></label>
+   <label>Order date<input id="e-date" type="date" required></label>
+   <label class="wide">Product name<input id="e-product" autocomplete="off"></label>
+   <label>Order amount (₹)<input id="e-amount" type="number" min="0" step="0.01" inputmode="decimal"></label>
+   <label>Order type<select id="e-type"></select></label>
+   <label>Platform<select id="e-platform"></select></label>
+   <label>Payment method<select id="e-payment"></select></label>
+   <label>Order status<select id="e-status"></select></label>
+  </div>
+  <div class="actions" style="margin-top:6px"><button type="button" class="secondary" onclick="showOrderView()">Cancel</button><button type="submit" id="saveEditBtn">Save changes</button></div>
+ </form>
 </dialog>
 
 <script src="vendor/supabase-js-2.120.0.js"></script>
@@ -573,11 +617,55 @@ function renderOrders(){
  const list=orders.filter(o=>(tf==='All'||o.type===tf)&&(sf==='All'||o.status===sf)&&[o.name,o.mobile,o.orderId,o.city,o.pin].join(' ').toLowerCase().includes(q));
  $('order-count').textContent=`(${list.length})`;$('order-list').innerHTML=list.length?list.map(row).join(''):'<div class="empty">No matching orders.</div>';
 }
+const EDIT_FIELDS=['name','address','landmark','pin','city','state','mobile','email','size','date','product','amount','type','platform','payment','status'];
+function currentOrder(){return orders.find(x=>x.id===editingOrderId)}
 function viewOrder(id){
  const o=orders.find(x=>x.id===id);if(!o)return;
- editingOrderId=id;$('nextStatus').value=o.status;
+ editingOrderId=id;showOrderView();
  const dlg=$('statusDialog');
- if(typeof dlg.showModal==='function')dlg.showModal();else{const next=prompt('Choose status: Ordered, Shipped, Delivered, Cancelled or Returned',o.status);if(next&&['Ordered','Shipped','Delivered','Cancelled','Returned'].includes(next))applyStatus(next)}
+ if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+}
+function showOrderView(){
+ const o=currentOrder();if(!o)return closeStatusDialog();
+ $('orderDialogTitle').textContent=o.name||'Order details';
+ $('orderDialogSub').textContent=`${o.orderId} · ${o.date||''}`;
+ const by=o.createdBy?`<div class="sub">Added by ${esc(o.createdBy)}${o.updatedBy&&o.updatedBy!==o.createdBy?` · last changed by ${esc(o.updatedBy)}`:''}</div>`:'';
+ $('orderSummary').innerHTML=`<div>${esc([o.address,o.landmark,o.city,o.state].filter(Boolean).join(', '))}${o.pin?' - '+esc(o.pin):''}</div>
+  <div>${esc(o.mobile||'No mobile')}${o.email?' · '+esc(o.email):''}</div>
+  <div><b>${money(o.amount)}</b> · ${esc(o.product||'Product not entered')} · ${esc(o.size||'No size')} · ${esc(o.type||'')} · ${esc(o.platform||'')} · ${esc(o.payment||'')}</div>${by}`;
+ $('nextStatus').value=o.status;
+ $('orderView').classList.remove('hidden');$('orderEdit').classList.add('hidden');
+}
+function startEditOrder(){
+ const o=currentOrder();if(!o)return closeStatusDialog();
+ // Reuse the label form's choices; keep an imported value that is not in the list.
+ ['type','platform','payment','status'].forEach(k=>{
+  const sel=$('e-'+k);sel.innerHTML=$('f-'+k).innerHTML;
+  if(o[k]&&![...sel.options].some(x=>x.value===o[k]))sel.add(new Option(o[k],o[k]));
+ });
+ EDIT_FIELDS.forEach(k=>{$('e-'+k).value=o[k]??''});
+ $('orderDialogTitle').textContent='Edit order';
+ $('orderView').classList.add('hidden');$('orderEdit').classList.remove('hidden');
+ $('e-name').focus();
+}
+async function saveOrderEdit(){
+ const o=currentOrder();if(!o)return closeStatusDialog();
+ const v=Object.fromEntries(EDIT_FIELDS.map(k=>[k,$('e-'+k).value.trim()]));
+ v.mobile=normalizeMobile(v.mobile);v.amount=Number(v.amount)||0;
+ if(!v.name||!v.address||!v.mobile){alert('Name, Address and Mobile number are required.');return}
+ const btn=$('saveEditBtn');btn.disabled=true;
+ try{await Store.updateOrder(o.id,v);showOrderView()}
+ catch(e){alert(e.message)}
+ finally{btn.disabled=false}
+}
+async function deleteCurrentOrder(){
+ const o=currentOrder();if(!o)return closeStatusDialog();
+ const who=Store.enabled?' It will be removed for everyone on the team.':'';
+ if(!confirm(`Delete order ${o.orderId} for ${o.name} (${money(o.amount)})?${who} This cannot be undone.`))return;
+ const btn=$('deleteOrderBtn');btn.disabled=true;
+ try{await Store.deleteOrder(o.id);closeStatusDialog()}
+ catch(e){alert(e.message)}
+ finally{btn.disabled=false}
 }
 function closeStatusDialog(){const dlg=$('statusDialog');if(dlg.open)dlg.close();editingOrderId=null}
 function saveStatusChange(){
@@ -704,7 +792,7 @@ function renderAll(){
  orders=Store.orders;
  renderHome();renderLanding();renderOrders();renderReports();
  if(!$('reviews').classList.contains('hidden'))renderReviewRecords();
- if(!$('courier').classList.contains('hidden'))renderCourierHistory();
+ if(!$('courier').classList.contains('hidden')){renderCourierHistory();if(validPin($('deliveryPin').value))renderCoverage($('deliveryPin').value)}
  renderStatus();
 }
 function renderStatus(){
@@ -745,9 +833,14 @@ async function boot(){
   console.error(e);showLogin('Could not start: '+e.message,true);
  }
 }
+function togglePassword(force){
+ const input=$('loginPassword'),btn=$('pwToggle'),show=force===undefined?input.type==='password':force;
+ input.type=show?'text':'password';
+ btn.setAttribute('aria-pressed',String(show));btn.setAttribute('aria-label',show?'Hide password':'Show password');
+}
 async function doSignIn(){
  const btn=$('loginBtn');btn.disabled=true;showLogin('');
- try{await Store.signIn($('loginEmail').value,$('loginPassword').value);$('loginPassword').value='';showApp()}
+ try{await Store.signIn($('loginEmail').value,$('loginPassword').value);$('loginPassword').value='';togglePassword(false);showApp()}
  catch(e){showLogin(e.code==='not-member'?`${e.email} is not on the team list yet. Ask the owner to add this email.`:e.message,true)}
  finally{btn.disabled=false}
 }
@@ -777,19 +870,90 @@ function saveReviewRecord(){const name=$('reviewName').value.trim(),mobile=$('re
 function renderReviewRecords(){const rows=getReviewRecords(),q=($('reviewSearch')?.value||'').toLowerCase();const filtered=rows.filter(x=>[x.name,x.mobile,x.orderId,x.status].join(' ').toLowerCase().includes(q));const count=s=>rows.filter(x=>x.status===s).length;$('rv-requested').textContent=count('Requested');$('rv-posted').textContent=count('Posted - customer confirmed');$('rv-pending').textContent=count('Requested');$('rv-notposted').textContent=count('Not posted');$('reviewRecords').innerHTML=filtered.length?filtered.map(x=>`<div style="padding:11px 0;border-bottom:1px solid var(--line)"><b>${esc(x.name||'Customer')}</b> · ${esc(x.status)}<div class="muted">${esc(x.mobile||'No mobile')} ${x.orderId?' · Order '+esc(x.orderId):''}</div><div class="muted">${new Date(x.date).toLocaleString()}</div>${x.note?`<div class="note">${esc(x.note)}</div>`:''}<button class="secondary" style="margin-top:7px" onclick="deleteReviewRecord('${esc(x.id)}')">Delete record</button></div>`).join(''):'<div class="empty">No review records yet.</div>'}
 function deleteReviewRecord(id){id=String(id);if(!confirm('Delete this review record?'))return;Store.deleteReview(id).then(renderReviewRecords).catch(e=>alert(e.message))}
 const courierSites=[
- ['Professional Courier','https://www.tpcindia.com/Network.aspx','Network search by destination PIN / area'],
- ['Shree Anjani Courier','https://www.shreeanjanicourier.com/network.php','Network / regional offices; confirm delivery with local centre'],
- ['Shree Tirupati Courier','https://shreetirupaticourier.net/network.aspx','Network search: centre, PIN, state or area'],
- ['DTDC','https://www.dtdc.com/','Official site; use its location / serviceability tools'],
- ['Shree Maruti Courier','https://shreemaruti.com/','Branch locator and personal-courier route check'],
- ['Shree Mahavir Courier','https://shreemahavircourier.in/','Find our Outlet by centre / PIN']
+ ['Professional Courier','https://www.tpcindia.com/Network.aspx'],
+ ['Shree Anjani Courier','https://www.shreeanjanicourier.com/network.php'],
+ ['Shree Tirupati Courier','https://shreetirupaticourier.net/network.aspx'],
+ ['DTDC','https://www.dtdc.com/'],
+ ['Shree Maruti Courier','https://shreemaruti.com/'],
+ ['Shree Mahavir Courier','https://shreemahavircourier.in/']
 ];
-function loadCourierSettings(){$('pickupPin').value=pickupPin();renderCourierLinks();renderCourierHistory()}
-function savePickupPin(){const p=$('pickupPin').value.replace(/\D/g,'');if(!/^\d{6}$/.test(p)){alert('Enter a valid 6-digit pickup PIN.');return}Store.setSetting('pickup_pin',p).then(()=>{$('pickupPin').value=p;$('courierMsg').textContent='Pickup PIN saved '+savedWhere()+': '+p;renderCourierLinks()}).catch(e=>alert(e.message))}
-function renderCourierLinks(){const p=$('deliveryPin').value.replace(/\D/g,'');$('courierLinks').innerHTML=courierSites.map(([n,u,d])=>`<div class="order"><div><b>${esc(n)}</b><div class="muted">${esc(d)}</div></div><button class="secondary" onclick="window.open('${u}','_blank','noopener')">Open</button></div>`).join('');}
-function openCourierLookups(){const d=$('deliveryPin').value.replace(/\D/g,'');if(!/^\d{6}$/.test(d)){alert('Enter a valid 6-digit customer PIN code first.');return}const p=pickupPin();$('courierMsg').textContent='Pickup '+p+' → Destination '+d+'. Open each official lookup and verify delivery coverage; some pages may require manual entry.';renderCourierLinks();window.open('https://www.tpcindia.com/Network.aspx','_blank','noopener')}
-function saveCourierCheck(){const d=$('deliveryPin').value.replace(/\D/g,'');if(!/^\d{6}$/.test(d)){alert('Enter a valid 6-digit customer PIN code first.');return}Store.addCourierCheck({courier:$('checkedCourier').value,result:$('checkedResult').value,pickup:pickupPin(),delivery:d,note:$('courierNote').value,date:new Date().toISOString()}).then(()=>{$('courierNote').value='';renderCourierHistory();alert('Verification note saved '+savedWhere()+'.')}).catch(e=>alert(e.message))}
-function renderCourierHistory(){const arr=Store.checks;$('courierHistory').innerHTML=arr.length?arr.slice(0,20).map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(x.courier)}</b> · ${esc(x.result)}<br>PIN ${esc(x.pickup)} → ${esc(x.delivery)}<br>${new Date(x.date).toLocaleString()} ${esc(x.note||'')}</div>`).join(''):'No verification notes saved yet.'}
+const RESULT={yes:'Serviceable - confirmed',no:'Not serviceable - confirmed'};
+const verdict=r=>r===RESULT.yes?'yes':r===RESULT.no?'no':'maybe';
+const validPin=v=>/^[1-9]\d{5}$/.test(v);
+const shortDate=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+function pinInput(el){el.value=el.value.replace(/\D/g,'').slice(0,6)}
+function loadCourierSettings(){
+ $('pickupPin').value=pickupPin();
+ $('checkedCourier').innerHTML=courierSites.map(([n])=>`<option>${esc(n)}</option>`).join('');
+ checkCoverage();renderCourierHistory();
+}
+function savePickupPin(quiet){
+ const p=$('pickupPin').value;
+ if(!validPin(p)){if(!quiet)alert('Enter a valid 6-digit pickup PIN.');$('pickupPin').value=pickupPin();return}
+ if(p===pickupPin())return;
+ Store.setSetting('pickup_pin',p).then(()=>{$('courierMsg').textContent='Pickup PIN saved '+savedWhere()+': '+p}).catch(e=>alert(e.message));
+}
+// India Post: area name for a PIN (free public service). Cached; failures are not shown as errors.
+const pinAreaCache={};
+async function lookupArea(pin){
+ if(pin in pinAreaCache)return pinAreaCache[pin];
+ try{
+  const r=await fetch('https://api.postalpincode.in/pincode/'+pin,{signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});
+  const j=await r.json(),po=j&&j[0]&&j[0].Status==='Success'?j[0].PostOffice:null;
+  if(!po||!po.length)return pinAreaCache[pin]={invalid:true};
+  const names=[...new Set(po.map(x=>x.Name))];
+  return pinAreaCache[pin]={area:names.slice(0,3).join(', ')+(names.length>3?` +${names.length-3} more`:''),district:po[0].District,state:po[0].State,delivery:po.some(x=>x.DeliveryStatus==='Delivery')};
+ }catch(e){return null}
+}
+let coverageSeq=0;
+async function checkCoverage(){
+ const to=$('deliveryPin').value,seq=++coverageSeq;
+ if(!validPin(to)){
+  $('coverageBox').classList.add('hidden');
+  $('pinArea').textContent=to.length===6?'That is not a valid PIN code.':"Enter the customer's PIN code to see which couriers deliver there.";
+  return;
+ }
+ renderCoverage(to);
+ $('pinArea').textContent='Looking up area…';
+ const info=await lookupArea(to);if(seq!==coverageSeq)return;
+ $('pinArea').textContent=!info?'Area name unavailable (no internet). Courier results below still work.'
+  :info.invalid?'India Post does not list this PIN. Check it with the customer.'
+  :`${info.area} · ${info.district}, ${info.state}`+(info.delivery?'':' · no post office delivery here');
+}
+function renderCoverage(to){
+ const checks=Store.checks.slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+ const rank={yes:0,near:1,maybe:2,none:3,no:4};
+ const rows=courierSites.map(([name,url])=>{
+  const exact=checks.find(c=>c.courier===name&&c.delivery===to);
+  const near=!exact&&checks.find(c=>c.courier===name&&c.delivery!==to&&String(c.delivery).slice(0,3)===to.slice(0,3)&&verdict(c.result)==='yes');
+  const v=exact?verdict(exact.result):near?'near':'none';
+  const by=x=>`${shortDate(x.date)}${x.createdBy?' by '+esc(x.createdBy):''}`;
+  const detail=exact?`${v==='yes'?'Confirmed':v==='no'?'Confirmed not delivering':esc(exact.result)} · ${by(exact)}${exact.note?' · '+esc(exact.note):''}`
+   :near?`Delivered to nearby PIN ${esc(near.delivery)} · ${by(near)}`:`Not checked yet for ${to}`;
+  const badge={yes:['yes','Delivers'],no:['no',"Doesn't deliver"],maybe:['maybe','Unconfirmed'],near:['maybe','Nearby only'],none:['none','Not checked']}[v];
+  return {v,html:`<div class="cov"><div class="cov-head"><b>${esc(name)}</b><span class="badge ${badge[0]}">${badge[1]}</span></div><div class="sub">${detail}</div>
+   <div class="cov-actions"><button class="secondary" onclick="markCoverage('${esc(name)}','yes',this)" aria-label="Mark ${esc(name)} delivers to ${to}">✓ Delivers</button><button class="secondary" onclick="markCoverage('${esc(name)}','no',this)" aria-label="Mark ${esc(name)} does not deliver to ${to}">✕ Doesn't</button><button class="secondary" onclick="window.open('${url}','_blank','noopener')" aria-label="Open ${esc(name)} website">Website ↗</button></div></div>`};
+ }).sort((a,b)=>rank[a.v]-rank[b.v]);
+ const n=k=>rows.filter(r=>r.v===k).length;
+ $('coverageTitle').textContent='Couriers for '+to;
+ $('coverageList').innerHTML=`<p class="cov-summary"><b>${n('yes')}</b> deliver${n('yes')===1?'s':''} · <b>${n('no')}</b> do${n('no')===1?'es':''}n't · <b>${n('none')+n('near')+n('maybe')}</b> to confirm</p>`+rows.map(r=>r.html).join('');
+ $('coverageBox').classList.remove('hidden');
+}
+async function markCoverage(courier,v,btn){
+ const to=$('deliveryPin').value;if(!validPin(to))return;
+ if(btn)btn.disabled=true;
+ try{await Store.addCourierCheck({courier,result:RESULT[v],pickup:pickupPin(),delivery:to,note:'',date:new Date().toISOString()});renderCoverage(to);renderCourierHistory()}
+ catch(e){alert(e.message)}finally{if(btn)btn.disabled=false}
+}
+function saveCourierCheck(){
+ const d=$('deliveryPin').value;if(!validPin(d)){alert('Enter the customer PIN code (To PIN) first.');$('deliveryPin').focus();return}
+ Store.addCourierCheck({courier:$('checkedCourier').value,result:$('checkedResult').value,pickup:pickupPin(),delivery:d,note:$('courierNote').value.trim(),date:new Date().toISOString()})
+  .then(()=>{$('courierNote').value='';renderCoverage(d);renderCourierHistory();$('courierMsg').textContent='Note saved '+savedWhere()+'.'}).catch(e=>alert(e.message));
+}
+function renderCourierHistory(){
+ const arr=Store.checks;
+ $('courierHistory').innerHTML=arr.length?arr.slice(0,15).map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(x.courier)}</b> · ${esc(x.result)}<br>PIN ${esc(x.pickup)} → <a href="#" onclick="event.preventDefault();$('deliveryPin').value='${esc(x.delivery)}';checkCoverage();scrollTo({top:0,behavior:'smooth'})">${esc(x.delivery)}</a> · ${shortDate(x.date)}${x.createdBy?' · '+esc(x.createdBy):''}${x.note?'<br>'+esc(x.note):''}</div>`).join(''):'No checks saved yet.';
+}
 
 showDailyQuote();
 boot();

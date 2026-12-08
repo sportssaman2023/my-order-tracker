@@ -66,3 +66,16 @@ The installed app keeps its own data, separate from Safari, which is why step 2 
 - A one-time **Upload to shared database** card moves data saved on a phone by earlier versions.
 - With `config.js` left empty the app works as before, with data on the phone only.
 - New files: `config.js`, `cloud.js`, `vendor/supabase-js-2.120.0.js` (Supabase library, kept local so the app starts offline), `supabase/schema.sql`, `SETUP-SUPABASE.md`.
+
+## Version 22 – edit and delete orders
+- **View** on any order opens Order details: change the status, **Edit order** (every field from the label form, plus the order date) or **Delete order**.
+- Delete asks for confirmation and names the customer, Order ID and amount. With the shared database it removes the order for the whole team.
+- Order ID and the "added by" details never change when editing; the database records who changed the order last.
+- Edits and deletes need internet when using the shared database; if offline, nothing changes and the app says so.
+
+## Version 23 – automatic courier checker
+- Enter From PIN (pickup, shared with the team) and To PIN (customer). As soon as the To PIN has 6 digits, the app shows the area name (India Post, free public service) and every courier's status for that PIN: Delivers, Doesn't deliver, Unconfirmed, Nearby only, or Not checked.
+- Status comes from checks the team saved (shared database). The newest check for a courier and PIN wins.
+- Tap **✓ Delivers** or **✕ Doesn't** on a courier to record a result in one tap; **Website ↗** opens the courier's site for a manual check. "Add a detailed note" keeps the old full form.
+- "Nearby only" means the courier delivered to another PIN with the same first 3 digits; confirm before booking.
+- The regional couriers have no public lookup service, so a PIN nobody has checked yet still needs a manual check once.

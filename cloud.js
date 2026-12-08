@@ -145,6 +145,20 @@ window.Store={
   const row=await run(sb.from('orders').update({status}).eq('id',id).select().single());
   Object.assign(o,rowToOrder(row));saveCache();emit();
  },
+ // Edit any order fields except its id, Order ID and creation details.
+ async updateOrder(id,changes){
+  const o=state.orders.find(x=>x.id===id);if(!o)throw new Error('This order no longer exists. It may have been deleted by someone else.');
+  const next={...o,...changes,id:o.id,orderId:o.orderId,createdAt:o.createdAt};
+  if(!enabled){Object.assign(o,next);sortOrders();saveLocal();emit();return o}
+  const {id:_id,order_id:_oid,...row}=orderToRow(next);
+  const saved=await run(sb.from('orders').update(row).eq('id',id).select().maybeSingle());
+  if(!saved)throw new Error('This order no longer exists. It may have been deleted by someone else.');
+  Object.assign(o,rowToOrder(saved));sortOrders();saveCache();emit();return o;
+ },
+ async deleteOrder(id){
+  if(enabled)await run(sb.from('orders').delete().eq('id',id));
+  state.orders=state.orders.filter(x=>x.id!==id);enabled?saveCache():saveLocal();emit();
+ },
  // Adds orders whose Order ID is not stored yet; returns how many were added.
  async importOrders(list){
   if(!enabled){const known=new Set(state.orders.map(x=>x.orderId));const fresh=list.filter(o=>!known.has(o.orderId));state.orders.push(...fresh);sortOrders();saveLocal();emit();return fresh.length}
